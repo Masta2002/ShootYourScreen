@@ -14,12 +14,10 @@
 
 # camera icon is taken from oxygen icon theme for KDE 4
 
-from __future__ import absolute_import
-from __future__ import print_function
 from enigma import eActionMap
 from Components.ActionMap import ActionMap
 from Components.ConfigList import ConfigListScreen
-from Components.config import config, getConfigListEntry, ConfigSubsection, ConfigSelection, ConfigEnableDisable, ConfigYesNo, ConfigInteger
+from Components.config import config, getConfigListEntry, ConfigSubsection, ConfigSelection, ConfigEnableDisable, ConfigYesNo
 from Components.Console import Console
 from Components.Label import Label
 from Plugins.Plugin import PluginDescriptor
@@ -53,7 +51,7 @@ def getPicturePath():
 		picturepath = picturepath + '/screenshots'
 
 	try:
-		if (path.exists(picturepath) == False):
+		if (path.exists(picturepath) is False):
 			makedirs(picturepath)
 	except OSError:
 		AddNotification(MessageBox, _("Sorry, your device for screenshots is not writeable.\n\nPlease choose another one."), MessageBox.TYPE_ERROR, timeout=10)
@@ -202,7 +200,7 @@ class ShootYourScreenConfig(Screen, ConfigListScreen):
 	def createConfigList(self):
 		self.list = []
 		self.list.append(getConfigListEntry(_("Enable ShootYourScreen :"), config.plugins.shootyourscreen.enable))
-		if config.plugins.shootyourscreen.enable.value == True:
+		if config.plugins.shootyourscreen.enable.value:
 			self.list.append(getConfigListEntry(_("Screenshot of :"), config.plugins.shootyourscreen.picturetype))
 			self.list.append(getConfigListEntry(_("Format for screenshots :"), config.plugins.shootyourscreen.pictureformat))
 			if config.plugins.shootyourscreen.pictureformat.getText() == "jpg":
