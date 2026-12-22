@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-12 21:14+0200\n"
+"POT-Creation-Date: 2026-12-22 02:17+0100\n"
 "PO-Revision-Date: 2012-08-05 13:26+0100\n"
 "Last-Translator: plnick\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,107 +16,374 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ../plugin.py:242
-msgid " ' button instead of ' "
-msgstr ""
+#, python-format
+msgid "%d files can't be deleted."
+msgstr "%d Dateien können nicht gelöscht werden."
 
-#: ../plugin.py:242
-msgid " long ' :"
-msgstr ""
+#, python-format
+msgid "%d marked"
+msgstr "%d markiert"
 
-#: ../plugin.py:239
-msgid " long ' can be used."
-msgstr ""
+#, python-format
+msgid "%d minutes"
+msgstr "%d Minuten"
 
-#: ../plugin.py:42 ../plugin.py:229
+#, python-format
+msgid "%d seconds"
+msgstr "%d Sekunden"
+
+msgid "A file with this name already exists."
+msgstr "Eine Datei mit diesem Namen gibt es schon."
+
+msgid "AV"
+msgstr "AV"
+
+msgid "Add black bars at the top and bottom. This only works for pictures with a width of up to 1350 pixels."
+msgstr "Fügt oben und unten schwarze Balken hinzu. Das geht nur bei Bildern mit einer Breite von höchstens 1350 Pixeln."
+
+msgid "Add the ShootYourScreen menu to the extensions menu."
+msgstr "Zeigt das Menü von ShootYourScreen im Erweiterungsmenü an."
+
+msgid "Add the channel, the event or the title of the open window to the file name."
+msgstr "Fügt dem Dateinamen den Sender, die Sendung oder den Titel des offenen Fensters hinzu."
+
+msgid "Add to the file name"
+msgstr "Zusatz im Dateinamen"
+
+msgid "After the screenshot"
+msgstr "Nach dem Screenshot"
+
+msgid "Animation"
+msgstr "Animation"
+
+msgid "Arrow keys and 2/4/6/8 change the size of the frame"
+msgstr "Pfeiltasten und 2/4/6/8 ändern die Größe des Rahmens"
+
+msgid "Arrow keys and 2/4/6/8 move the frame"
+msgstr "Pfeiltasten und 2/4/6/8 verschieben den Rahmen"
+
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
-#: ../plugin.py:42 ../plugin.py:237
+msgid "Blacken the frame"
+msgstr "Rahmen schwärzen"
+
 msgid "Blue"
+msgstr "Blau"
+
+msgid "Bottom left corner of the frame"
+msgstr "Linke untere Ecke des Rahmens"
+
+msgid "Bottom right corner of the frame"
+msgstr "Rechte untere Ecke des Rahmens"
+
+msgid "Brighter"
+msgstr "Heller"
+
+msgid "Button for OSD only"
+msgstr "Taste nur für das OSD"
+
+msgid "Button for a screenshot"
+msgstr "Taste für einen Screenshot"
+
+msgid "Button for a video recording"
+msgstr "Taste für eine Videoaufnahme"
+
+msgid "Button for picture in picture"
+msgstr "Taste für Bild-in-Bild"
+
+msgid "Button for the front display"
+msgstr "Taste für das Frontdisplay"
+
+msgid "Button for video only"
+msgstr "Taste nur für das Videobild"
+
+msgid "Buttons"
+msgstr "Tasten"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Change size"
+msgstr "Größe ändern"
+
+msgid "Channel"
+msgstr "Sender"
+
+msgid "Close the list"
+msgstr "Liste schließen"
+
+msgid "Close without saving"
+msgstr "Ohne Speichern schließen"
+
+msgid "Crop OSD screenshots to the window"
+msgstr "OSD-Screenshots auf das Fenster zuschneiden"
+
+msgid "Crop to the frame"
+msgstr "Auf den Rahmen zuschneiden"
+
+msgid "Cut away the empty area around a window when only the OSD is captured."
+msgstr "Schneidet die leere Fläche um ein Fenster weg, wenn nur das OSD aufgenommen wird."
+
+msgid "Darker"
+msgstr "Dunkler"
+
+msgid "Date and time are always added to the file name."
+msgstr "Datum und Uhrzeit werden immer an den Dateinamen angehängt."
+
+msgid "Date and time only"
+msgstr "Nur Datum und Uhrzeit"
+
+msgid "Delay in seconds"
+msgstr "Verzögerung in Sekunden"
+
+msgid "Delete"
+msgstr "Löschen"
+
+#, python-format
+msgid "Delete %d files?"
+msgstr "%d Dateien löschen?"
+
+msgid "Delete the marked files or the current one"
+msgstr "Die markierten Dateien oder die aktuelle löschen"
+
+msgid "Delete the picture"
+msgstr "Bild löschen"
+
+#, python-format
+msgid ""
+"Delete this file?\n"
+"%s"
 msgstr ""
+"Diese Datei löschen?\n"
+"%s"
 
-#: ../plugin.py:185
-msgid "Default"
-msgstr "Standard"
+msgid "Draw a red border"
+msgstr "Roten Rand zeichnen"
 
-#: ../plugin.py:42 ../plugin.py:221
+msgid "Draw an arrow"
+msgstr "Pfeil zeichnen"
+
 msgid "EPG"
-msgstr ""
+msgstr "EPG"
 
-#: ../plugin.py:202
-msgid "Enable ShootYourScreen :"
-msgstr "Aktiviere ShootYourScreen :"
+msgid "Edit"
+msgstr "Bearbeiten"
 
-#: ../plugin.py:183
-msgid "Exit"
-msgstr "Beenden"
+msgid "Edit screenshot"
+msgstr "Screenshot bearbeiten"
 
-#: ../plugin.py:205
-msgid "Format for screenshots :"
-msgstr "Bildformat der Screenshots :"
+msgid "Edit the picture"
+msgstr "Bild bearbeiten"
 
-#: ../plugin.py:135
+msgid "Enable ShootYourScreen"
+msgstr "ShootYourScreen aktivieren"
+
+msgid "Event"
+msgstr "Sendung"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Flash the screen and shrink the picture into the corner after the screenshot. The picture replaces the message about the saved file."
+msgstr "Nach dem Screenshot blitzt der Bildschirm kurz auf und das Bild schrumpft in die Ecke. Das Bild ersetzt die Meldung über die gespeicherte Datei."
+
+msgid "Folder for the screenshots below the selected path. Leave it empty to use the path itself."
+msgstr "Ordner für die Screenshots im gewählten Pfad. Bleibt das Feld leer, wird der Pfad selbst verwendet."
+
+msgid "Folder name"
+msgstr "Name des Ordners"
+
+msgid "Format for screenshots"
+msgstr "Bildformat der Screenshots"
+
 msgid "Grabbing Screenshot failed !!!"
-msgstr "Die Erzeugung des Screenshots ist fehlgeschlagen"
+msgstr "Der Screenshot ist fehlgeschlagen!"
 
-#: ../plugin.py:42 ../plugin.py:233
 msgid "Green"
-msgstr ""
+msgstr "Grün"
 
-#: ../plugin.py:42 ../plugin.py:215
 msgid "Help"
-msgstr ""
+msgstr "Hilfe"
 
-#: ../plugin.py:217
+msgid "Higher values give better pictures and larger files."
+msgstr "Höhere Werte ergeben bessere Bilder und größere Dateien."
+
+msgid "How long the message about the saved file is shown. Errors are always shown."
+msgstr "Legt fest, wie lange die Meldung über die gespeicherte Datei angezeigt wird. Fehler werden immer angezeigt."
+
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
-#: ../plugin.py:42 ../plugin.py:213
+msgid "Keep"
+msgstr "Behalten"
+
+msgid "Keep the original pixels of SD video"
+msgstr "Originalpixel bei SD-Video beibehalten"
+
+msgid "Keep the picture"
+msgstr "Bild behalten"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Longest recording"
+msgstr "Längste Aufnahme"
+
+msgid "MENU"
+msgstr "MENÜ"
+
+msgid "Mark"
+msgstr "Markieren"
+
+msgid "Mark all"
+msgstr "Alle markieren"
+
+msgid "Mark or unmark the picture"
+msgstr "Bild markieren oder Markierung entfernen"
+
+msgid "Media"
+msgstr "Media"
+
+msgid "Move frame"
+msgstr "Rahmen bewegen"
+
+msgid "Move the frame or change its size"
+msgstr "Rahmen verschieben oder seine Größe ändern"
+
+msgid "Move the frame or change its size in large steps"
+msgstr "Rahmen in großen Schritten verschieben oder seine Größe ändern"
+
 msgid "Mute"
-msgstr ""
+msgstr "Stumm"
 
-#: ../plugin.py:239
-msgid "Only button ' "
-msgstr ""
+msgid "New name for the picture"
+msgstr "Neuer Name für das Bild"
 
-#: ../plugin.py:209
-msgid "Path for screenshots :"
-msgstr "Pfad für die Screenshots :"
+msgid "No: SD video in 16:9 is scaled to the correct aspect ratio. Yes: it is saved as it is broadcast and looks compressed."
+msgstr "Nein: SD-Video in 16:9 wird auf das richtige Seitenverhältnis skaliert. Ja: Es wird so gespeichert, wie es gesendet wird, und sieht gestaucht aus."
 
-#: ../plugin.py:208
-msgid "Picture size (width) :"
-msgstr "Bildgröße (Breite) :"
+msgid "None"
+msgstr "Keine"
 
-#: ../plugin.py:207
-msgid "Quality of jpg picture :"
-msgstr "Qualität der jpg Bilder :"
+msgid "OK: Functions"
+msgstr "OK: Funktionen"
 
-#: ../plugin.py:42 ../plugin.py:225
+msgid "OSD"
+msgstr "OSD"
+
+msgid "OSD + Video"
+msgstr "OSD + Video"
+
+msgid "Only TV channels can be recorded, but no streams and recordings. The menus can always be recorded."
+msgstr "Nur Fernsehsender können aufgenommen werden, keine Streams und Aufnahmen. Die Menüs lassen sich immer aufnehmen."
+
+msgid "Open the menu"
+msgstr "Menü öffnen"
+
+msgid "PVR"
+msgstr "PVR"
+
+msgid "Path for screenshots"
+msgstr "Pfad für die Screenshots"
+
+msgid "Picture"
+msgstr "Bild"
+
+msgid "Picture in picture is not active."
+msgstr "Bild-in-Bild ist nicht aktiv."
+
+msgid "Picture size (width)"
+msgstr "Bildgröße (Breite)"
+
+msgid "Pictures in 5:4 with black bars"
+msgstr "Bilder in 5:4 mit schwarzen Balken"
+
+msgid "Pixelate the frame"
+msgstr "Rahmen verpixeln"
+
+msgid "Please wait..."
+msgstr "Bitte warten..."
+
+msgid "Portal"
+msgstr "Portal"
+
+msgid "Press OK to select a drive or folder. When it is missing or full the picture is saved in /tmp and a message is shown."
+msgstr "Mit OK ein Laufwerk oder einen Ordner auswählen. Fehlt das Ziel oder ist es voll, wird das Bild in /tmp gespeichert und eine Meldung angezeigt."
+
+msgid "Quality of jpg picture"
+msgstr "Qualität der jpg-Bilder"
+
 msgid "Radio"
-msgstr ""
+msgstr "Radio"
 
-#: ../plugin.py:260
-msgid "Really close without saving settings?"
-msgstr "Wollen Sie wirklich ohne speichern beenden ?"
+msgid "Really close without saving the changes?"
+msgstr "Wirklich schließen, ohne die Änderungen zu speichern?"
 
-#: ../plugin.py:42 ../plugin.py:231
+msgid "Record"
+msgstr "Aufnahme"
+
+msgid "Record a video"
+msgstr "Video aufnehmen"
+
+msgid "Recording of"
+msgstr "Aufnahme von"
+
 msgid "Red"
-msgstr ""
+msgstr "Rot"
 
-#: ../plugin.py:276
-msgid "Reset ShootYourScreen settings to defaults?"
-msgstr "Sollen die Standardeinstellungen übernommen werden ?"
+msgid "Reduce the size"
+msgstr "Verkleinern"
 
-#: ../plugin.py:184
-msgid "Save"
-msgstr "Speichern"
+msgid "Remove all marks"
+msgstr "Alle Markierungen entfernen"
 
-#: ../plugin.py:204
-msgid "Screenshot of :"
-msgstr "Screenshot von :"
+msgid "Rename"
+msgstr "Umbenennen"
 
-#: ../plugin.py:128
+msgid "Rename the picture"
+msgstr "Bild umbenennen"
+
+msgid "Rotate left"
+msgstr "Nach links drehen"
+
+msgid "Rotate right"
+msgstr "Nach rechts drehen"
+
+msgid "Save a copy"
+msgstr "Kopie speichern"
+
+msgid "Save a copy as jpg"
+msgstr "Kopie als jpg speichern"
+
+msgid "Save a copy as png"
+msgstr "Kopie als png speichern"
+
+msgid "Screenshot"
+msgstr "Screenshot"
+
+#, python-format
+msgid "Screenshot in %d seconds, for example of the teletext"
+msgstr "Screenshot in %d Sekunden, zum Beispiel vom Videotext"
+
+msgid "Screenshot of"
+msgstr "Screenshot von"
+
+msgid "Screenshot of OSD and video"
+msgstr "Screenshot von OSD und Videobild"
+
+msgid "Screenshot of picture in picture"
+msgstr "Screenshot von Bild-in-Bild"
+
+msgid "Screenshot of the OSD"
+msgstr "Screenshot vom OSD"
+
+msgid "Screenshot of the front display"
+msgstr "Screenshot vom Frontdisplay"
+
+msgid "Screenshot of the video"
+msgstr "Screenshot vom Videobild"
+
 #, python-format
 msgid ""
 "Screenshot successfully saved as:\n"
@@ -125,62 +392,268 @@ msgstr ""
 "Screenshot gespeichert als:\n"
 "%s"
 
-#: ../plugin.py:210
-msgid "Select a button to take a screenshot :"
-msgstr ""
+msgid "Screenshots"
+msgstr "Screenshots"
 
-#: ../plugin.py:198
-#, python-format
-msgid "ShootYourScreen %s"
-msgstr ""
+msgid "Select a function"
+msgstr "Funktion auswählen"
 
-#: ../plugin.py:40
+msgid "Select the path for screenshots"
+msgstr "Pfad für die Screenshots auswählen"
+
+msgid "Select what the button records. Videos with the menus need ffmpeg, they are created after the recording and show one or two pictures of the menus per second."
+msgstr "Auswählen, was die Taste aufnimmt. Videos mit den Menüs brauchen ffmpeg, sie werden nach der Aufnahme erstellt und zeigen ein bis zwei Bilder der Menüs pro Sekunde."
+
+msgid "Select what the screenshot contains."
+msgstr "Legt fest, was auf dem Screenshot zu sehen ist."
+
+msgid "Set the frame to the whole picture"
+msgstr "Rahmen auf das ganze Bild setzen"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Sharper"
+msgstr "Schärfer"
+
+msgid "ShootYourScreen Setup"
+msgstr "ShootYourScreen Einstellungen"
+
+msgid "Show in the extensions menu"
+msgstr "Im Erweiterungsmenü anzeigen"
+
+msgid "Show screenshots"
+msgstr "Screenshots anzeigen"
+
+msgid "Show the picture"
+msgstr "Bild anzeigen"
+
+msgid "Show the picture after the screenshot, it can be deleted or edited there."
+msgstr "Zeigt das Bild nach dem Screenshot an. Dort kann es gelöscht oder bearbeitet werden."
+
+msgid "Show the picture on the full screen or play the video"
+msgstr "Bild auf dem ganzen Bildschirm zeigen oder Video abspielen"
+
+msgid "Show the pictures on the full screen"
+msgstr "Bilder im Vollbild anzeigen"
+
+msgid "Show thumbnails"
+msgstr "Miniaturansichten anzeigen"
+
 msgid "Skin resolution"
-msgstr "Skin Auflösung"
+msgstr "Skin-Auflösung"
 
-#: ../plugin.py:57
+msgid "Smooth scaling"
+msgstr "Weiche Skalierung"
+
 msgid ""
 "Sorry, your device for screenshots is not writeable.\n"
 "\n"
 "Please choose another one."
 msgstr ""
-"Entschuldigung, aber Ihr Speicherort für die\n"
-"Screenshots ist nicht beschreibbar\n"
+"Der Speicherort für die Screenshots ist nicht beschreibbar.\n"
 "\n"
-"Bitte wählen Sie einen anderen Speicherort."
+"Bitte einen anderen Speicherort auswählen."
 
-#: ../plugin.py:42 ../plugin.py:223
+msgid "Start of the file name"
+msgstr "Anfang des Dateinamens"
+
+msgid "Start slideshow"
+msgstr "Diashow starten"
+
+msgid "Subtitle"
+msgstr "Untertitel"
+
 msgid "TV"
-msgstr ""
+msgstr "TV"
 
-#: ../plugin.py:42 ../plugin.py:227
+msgid "Take a screenshot"
+msgstr "Screenshot aufnehmen"
+
+msgid "Take screenshots with the buttons selected below. The menu of the plugin works without them."
+msgstr "Nimmt Screenshots mit den unten gewählten Tasten auf. Das Menü des Plugins funktioniert auch ohne sie."
+
 msgid "Text"
+msgstr "Text"
+
+msgid "Text at the top left corner of the frame"
+msgstr "Text an der linken oberen Ecke des Rahmens"
+
+msgid "The channel can't be recorded."
+msgstr "Der Sender kann nicht aufgenommen werden."
+
+msgid "The channel was changed."
+msgstr "Der Sender wurde gewechselt."
+
+msgid "The file can't be deleted."
+msgstr "Die Datei kann nicht gelöscht werden."
+
+#, python-format
+msgid ""
+"The file can't be renamed:\n"
+"%s"
 msgstr ""
+"Die Datei kann nicht umbenannt werden:\n"
+"%s"
 
-#: ../plugin.py:243
-msgid "Timeout for info message :"
-msgstr "Anzeigedauer der Infonachricht :"
+msgid "The front display can't be captured."
+msgstr "Das Frontdisplay kann nicht aufgenommen werden."
 
-#: ../plugin.py:42 ../plugin.py:219
+#, python-format
+msgid ""
+"The function failed:\n"
+"%s"
+msgstr ""
+"Die Funktion ist fehlgeschlagen:\n"
+"%s"
+
+msgid "The last video is still being created."
+msgstr "Das letzte Video wird noch erstellt."
+
+msgid "The menus could not be added to the video."
+msgstr "Die Menüs konnten nicht in das Video eingefügt werden."
+
+#, python-format
+msgid ""
+"The picture can't be edited:\n"
+"%s"
+msgstr ""
+"Das Bild kann nicht bearbeitet werden:\n"
+"%s"
+
+#, python-format
+msgid ""
+"The picture can't be saved:\n"
+"%s"
+msgstr ""
+"Das Bild kann nicht gespeichert werden:\n"
+"%s"
+
+msgid "The receiver is too slow for UHD with menus. Record the video or the menus only."
+msgstr "Der Receiver ist zu langsam für UHD mit Menüs. Bitte nur das Video oder nur die Menüs aufnehmen."
+
+msgid "The recording ends after this time."
+msgstr "Die Aufnahme endet nach dieser Zeit."
+
+msgid "The recording has ended. The video is now being created, this takes longer than the recording."
+msgstr "Die Aufnahme ist beendet. Das Video wird jetzt erstellt, das dauert länger als die Aufnahme."
+
+msgid "The selected drive is missing, full or write protected."
+msgstr "Das gewählte Laufwerk fehlt, ist voll oder schreibgeschützt."
+
+msgid "The small picture can't be captured. This needs ffmpeg and a channel in the small picture."
+msgstr "Das kleine Bild kann nicht aufgenommen werden. Dafür sind ffmpeg und ein Sender im kleinen Bild nötig."
+
+msgid "The stream of the channel has ended."
+msgstr "Der Stream des Senders ist beendet."
+
+msgid "The video could not be created."
+msgstr "Das Video konnte nicht erstellt werden."
+
+msgid "There are no screenshots yet."
+msgstr "Es gibt noch keine Screenshots."
+
+msgid "This button starts a video recording. Every button for screenshots ends it."
+msgstr "Diese Taste startet eine Videoaufnahme. Jede Taste für Screenshots beendet sie."
+
+msgid "This button takes a screenshot of the content selected with 'Screenshot of'."
+msgstr "Diese Taste nimmt den Inhalt auf, der bei 'Screenshot von' gewählt ist."
+
+msgid "This button takes a screenshot of the front display."
+msgstr "Diese Taste nimmt einen Screenshot vom Frontdisplay auf."
+
+msgid "This button takes a screenshot of the menus without the video."
+msgstr "Diese Taste nimmt nur die Menüs ohne das Videobild auf."
+
+msgid "This button takes a screenshot of the small picture when picture in picture is active."
+msgstr "Diese Taste nimmt das kleine Bild auf, wenn Bild-in-Bild aktiv ist."
+
+msgid "This button takes a screenshot of the video without any menus."
+msgstr "Diese Taste nimmt nur das Videobild ohne Menüs auf."
+
+msgid "This format can't be edited."
+msgstr "Dieses Format kann nicht bearbeitet werden."
+
+msgid "Timeout for info message"
+msgstr "Anzeigedauer der Meldung"
+
 msgid "Timer"
-msgstr ""
+msgstr "Timer"
 
-#: ../plugin.py:242
-msgid "Use the ' "
-msgstr ""
+msgid "Top left corner of the frame"
+msgstr "Linke obere Ecke des Rahmens"
 
-#: ../plugin.py:42 ../plugin.py:235
+msgid "Top right corner of the frame"
+msgstr "Rechte obere Ecke des Rahmens"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Undo the last change"
+msgstr "Letzte Änderung rückgängig machen"
+
+msgid "Use a short button press"
+msgstr "Kurzen Tastendruck verwenden"
+
+msgid "Use the slower bicubic scaling for a better picture when the size is changed."
+msgstr "Verwendet beim Ändern der Größe die langsamere bikubische Skalierung für ein besseres Bild."
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video mode"
+msgstr "Videomodus"
+
+msgid "Video recording (experimental)"
+msgstr "Videoaufnahme (experimentell)"
+
+#, python-format
+msgid ""
+"Video successfully saved as:\n"
+"%s"
+msgstr ""
+"Video erfolgreich gespeichert unter:\n"
+"%s"
+
+msgid "Videos with menus need ffmpeg."
+msgstr "Videos mit Menüs brauchen ffmpeg."
+
+msgid "Wait before the screenshot is taken, for example to open a menu first."
+msgstr "Wartet vor dem Screenshot, zum Beispiel um vorher noch ein Menü zu öffnen."
+
+msgid ""
+"What should be recorded?\n"
+"The button for screenshots or this menu ends the recording."
+msgstr ""
+"Was soll aufgenommen werden?\n"
+"Die Taste für Screenshots oder dieses Menü beendet die Aufnahme."
+
+msgid "Where should the arrow point to?"
+msgstr "Wohin soll der Pfeil zeigen?"
+
+msgid "Width of the picture in pixels. More than 1920 pixels are only possible on some UHD receivers, others use 1920."
+msgstr "Breite des Bildes in Pixeln. Mehr als 1920 Pixel sind nur auf manchen UHD-Receivern möglich, andere verwenden 1920."
+
+msgid "Window title"
+msgstr "Fenstertitel"
+
+msgid "Write a text"
+msgstr "Text schreiben"
+
 msgid "Yellow"
-msgstr ""
+msgstr "Gelb"
 
-#: ../plugin.py:307
+msgid "Yes: a short press takes the screenshot and a long press keeps its normal function. No: a long press takes the screenshot. Red, green and yellow always need a long press."
+msgstr "Ja: Ein kurzer Druck nimmt den Screenshot auf, ein langer Druck behält seine normale Funktion. Nein: Ein langer Druck nimmt den Screenshot auf. Rot, Grün und Gelb brauchen immer einen langen Druck."
+
+msgid "jpg is small and fast, png has no loss of quality, bmp is not compressed."
+msgstr "jpg ist klein und schnell, png hat keinen Qualitätsverlust, bmp ist nicht komprimiert."
+
 msgid "make Screenshots"
-msgstr "erstelle Screenshots"
+msgstr "Screenshots erstellen"
 
-#: ../plugin.py:41
 msgid "no message"
-msgstr "keine Nachricht"
+msgstr "keine Meldung"
 
-#: ../plugin.py:41
 msgid "no timeout"
-msgstr "kein Timeout"
+msgstr "kein Zeitlimit"

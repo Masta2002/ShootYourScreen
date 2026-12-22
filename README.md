@@ -1,34 +1,137 @@
+# <p align="center">ShootYourScreen Plugin for Enigma2 (E²)</p>
 
-# <p align="center">ShootYourScreen Plugin for Enigma2 (E²) ![GitHub repo size](https://img.shields.io/github/repo-size/oe-alliance-plugins/ShootYourScreen.svg)</p>
+<p align="center">
+  <a href="https://github.com/oe-alliance-plugins/ShootYourScreen"><img alt="Repository size" src="https://img.shields.io/github/repo-size/oe-alliance-plugins/ShootYourScreen.svg"></a>
+  <a href="https://visitorbadge.io/status?path=https://github.com/oe-alliance-plugins/ShootYourScreen"><img alt="Views" src="https://api.visitorbadge.io/api/visitors?path=https://github.com/oe-alliance-plugins/ShootYourScreen&label=Views&countColor=blue&style=flat"></a>
+  <a href="https://visitorbadge.io/status?path=https://github.com/oe-alliance-plugins/ShootYourScreen"><img alt="Visitors today" src="https://api.visitorbadge.io/api/daily?path=https://github.com/oe-alliance-plugins/ShootYourScreen&label=Visitors%20Today&countColor=blue&style=flat"></a>
+</p>
 
-**make Screenshots**
+---
 
+### 📦 Overview
 
-## Github status
-[![Build](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/buildbot.yml/badge.svg)](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/buildbot.yml)
-[![Lint Status](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/pylint.yml/badge.svg)](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/pylint.yml)
-[![Ruff Status](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/ruff.yml/badge.svg)](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/ruff.yml)
-[![Build Status](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/compile.yml/badge.svg)](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/compile.yml)
-[![AUTOTAG](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/autotag.yml/badge.svg)](https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/autotag.yml)
+Take screenshots of your receiver with a button of the remote control, and view and edit them right on the TV.
 
+**Key features**
+- Screenshots of the menus, the video, picture in picture and the front display
+- Video recording (experimental)
+- Gallery for pictures and videos
+- Editor to crop, pixelate, mark and label pictures
+- Settings on the TV and in OpenWebif
 
-[![Plugin Version](https://img.shields.io/github/v/tag/oe-alliance-plugins/ShootYourScreen?label=Latest%20Version&color=darkviolet)](https://github.com/oe-alliance-plugins/ShootYourScreen/tags)
-[![Latest Release](https://img.shields.io/github/release-date/oe-alliance-plugins/ShootYourScreen?label=From&color=darkviolet)](https://github.com/oe-alliance-plugins/ShootYourScreen/releases/latest)
-[![Github last commit](https://img.shields.io/github/last-commit/oe-alliance-plugins/ShootYourScreen)](https://github.com/oe-alliance-plugins/ShootYourScreen)
-[![GitHub Activity](https://img.shields.io/github/commit-activity/y/oe-alliance-plugins/ShootYourScreen.svg?label=commits)](https://github.com/oe-alliance-plugins/ShootYourScreen/commits)
-[![GitHub Activity](https://img.shields.io/github/commit-activity/m/oe-alliance-plugins/ShootYourScreen.svg?label=commits)](https://github.com/oe-alliance-plugins/ShootYourScreen/commits)
+Package name: `enigma2-plugin-extensions-shootyourscreen`
 
-## SonarCloud status
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=bugs)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
+---
 
-[![SonarQube Cloud](https://sonarcloud.io/images/project_badges/sonarcloud-light.svg)](https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen)
+<div align="center">
+<table>
+  <tr>
+    <td><b>🏗️ Build</b></td>
+    <td>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/buildbot.yml"><img alt="Build" src="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/buildbot.yml/badge.svg"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/compile.yml"><img alt="Compile" src="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/compile.yml/badge.svg"></a>
+      <br>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/pylint.yml"><img alt="Lint" src="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/pylint.yml/badge.svg"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/ruff.yml"><img alt="Ruff" src="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/ruff.yml/badge.svg"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/autotag.yml"><img alt="Autotag" src="https://github.com/oe-alliance-plugins/ShootYourScreen/actions/workflows/autotag.yml/badge.svg"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>🔍 Code quality</b></td>
+    <td>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Quality Gate" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=alert_status"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Reliability" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=reliability_rating"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Security" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=security_rating"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Maintainability" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=sqale_rating"></a>
+      <br>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=bugs"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Vulnerabilities" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=vulnerabilities"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Code smells" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=code_smells"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Duplicated lines" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=duplicated_lines_density"></a>
+      <a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="Lines of code" src="https://sonarcloud.io/api/project_badges/measure?project=oe-alliance-plugins_ShootYourScreen&metric=ncloc"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>📦 Releases</b></td>
+    <td>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/tags"><img alt="Latest version" src="https://img.shields.io/github/v/tag/oe-alliance-plugins/ShootYourScreen?label=Latest%20version&color=darkviolet"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/releases/latest"><img alt="Release date" src="https://img.shields.io/github/release-date/oe-alliance-plugins/ShootYourScreen?label=From&color=darkviolet"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>📈 Activity</b></td>
+    <td>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/commits"><img alt="Last commit" src="https://img.shields.io/github/last-commit/oe-alliance-plugins/ShootYourScreen"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/commits"><img alt="Commits per year" src="https://img.shields.io/github/commit-activity/y/oe-alliance-plugins/ShootYourScreen.svg?label=commits%2Fyear"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/commits"><img alt="Commits per month" src="https://img.shields.io/github/commit-activity/m/oe-alliance-plugins/ShootYourScreen.svg?label=commits%2Fmonth"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/graphs/contributors"><img alt="Contributors" src="https://img.shields.io/github/contributors/oe-alliance-plugins/ShootYourScreen?style=flat"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>🤝 Community</b></td>
+    <td>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/oe-alliance-plugins/ShootYourScreen?style=flat"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/forks"><img alt="Forks" src="https://img.shields.io/github/forks/oe-alliance-plugins/ShootYourScreen?style=flat"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/issues"><img alt="Issues" src="https://img.shields.io/github/issues/oe-alliance-plugins/ShootYourScreen?color=blue&style=flat"></a>
+      <a href="https://github.com/oe-alliance-plugins/ShootYourScreen/pulls"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat"></a>
+    </td>
+  </tr>
+  <tr>
+    <td><b>🧾 Project</b></td>
+    <td>
+      <a href="LICENSE.txt"><img alt="License GPLv3" src="https://img.shields.io/badge/License-GPLv3-blue.svg"></a>
+      <img alt="Platform Enigma2" src="https://img.shields.io/badge/Platform-Enigma2-orange.svg">
+      <a href="https://python.org"><img alt="Python 3" src="https://img.shields.io/badge/Python-3.x-darkviolet.svg?style=flat"></a>
+    </td>
+  </tr>
+</table>
+<a href="https://sonarcloud.io/summary/new_code?id=oe-alliance-plugins_ShootYourScreen"><img alt="SonarQube Cloud" src="https://sonarcloud.io/images/project_badges/sonarcloud-light.svg"></a>
+</div>
+
+---
+
+### 📸 Features
+
+**Take screenshots**
+- Menus and video together, only the video or only the menus. Menus can be cropped to the open window.
+- Picture in picture and the front display have their own buttons.
+- Every function can have its own button, with a short or a long press. All functions are also in the menu of the plugin. Taking a screenshot and opening the gallery can be assigned in the button setup of the image.
+- With a delay, for example for the teletext or for a menu that has to be opened first.
+- As jpg, png or bmp, in the size you want, on some UHD receivers with more than 1920 pixels.
+- A flash and a shrinking picture show that the screenshot was taken.
+
+**Record videos (experimental)**
+- Video with menus, only the video or only the menus.
+- The button starts and ends the recording. It also ends after the longest time you set or when the channel is changed.
+- Videos with menus are created with `ffmpeg` after the recording, in 1280x720 with the original sound. The menus are updated once or twice per second. This does not work on UHD channels.
+
+**Gallery**
+- Shows pictures and videos, as a list or as thumbnails.
+- View on the full screen, as a slideshow, play, rename, mark and delete.
+
+**Editor**
+- Crop, rotate, reduce the size, make brighter, darker or sharper.
+- Pixelate or blacken private data, add a red border, an arrow or a text.
+- Undo changes. The result is saved as a copy, the original stays as it is.
+
+**Files and settings**
+- Free choice of drive, folder and start of the file name. The channel, the event or the title of the window can be added to the name.
+- When the drive is missing or full, screenshots are saved in `/tmp`.
+- The settings are also available in OpenWebif.
+
+### 🎮 How to use
+
+1. Open the settings in the menu of the plugin and select the buttons and the folder.
+2. Press the button. The default is a short press on **HELP**, a long press then opens the help.
+3. Open **Show screenshots** in the menu of the plugin to view, edit or delete the files.
+
+### ⚙️ Requirements
+
+- An Enigma2 image with Python 3
+- `grab` (aio-grab) for the pictures
+- Pillow for the editor and for cropping menus to the window
+- `ffmpeg` for videos with menus and for picture in picture
+- `wget` for videos with the picture of the channel
 
 ---
 
@@ -39,6 +142,18 @@ This is free software; you can redistribute it and/or modify it under the terms 
 This plugin is released under GPLv3. See [LICENSE](https://www.gnu.org/licenses/gpl-3.0.html#license-text) for full details.
 
 <img width="120" height="58" alt="GPLv3_Logo svg" src="https://github.com/user-attachments/assets/67d32b0a-2a44-4fa9-a972-202daf28808e" />
+
+---
+
+### 🙏 Credits
+
+**🧑‍💻 Author**
+- Original idea and created by **plnick**
+
+**Special thanks**
+- All contributors and testers
+- Open source community
+- Enigma2 developers
 
 ---
 
@@ -69,7 +184,7 @@ Enjoy and help us improve it today. :)
 The project author is not responsible for how this software is used by others. It is not intended to be used for accessing or distributing copyrighted materials without authorization.
 Users are solely responsible for determining the legality of their actions.
 
-This repository has no control over the streams, links, or the legality of the content provided by the different hosts (including all mirror sites). It is the end user's responsibility to ensure the legal use of these streams, and we strongly recommend verifying that the content complies with all applicable laws, including copyright laws and regulations of your countrys jurisdiction before use.
+This repository has no control over the streams, links, or the legality of the content provided by the different hosts (including all mirror sites). It is the end user's responsibility to ensure the legal use of these streams, and we strongly recommend verifying that the content complies with all applicable laws, including copyright laws and regulations of your country's jurisdiction before use.
 
 ---
 
