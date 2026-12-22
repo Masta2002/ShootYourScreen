@@ -1,0 +1,36 @@
+<setupxml>
+	<setup key="ShootYourScreen" title="ShootYourScreen Setup" allowDefault="yes" showOpenWebif="1">
+		<item text="Buttons" />
+		<item text="Enable ShootYourScreen" description="Take screenshots with the buttons selected below. The menu of the plugin works without them.">config.plugins.shootyourscreen.enable</item>
+		<if conditional="config.plugins.shootyourscreen.enable.value">
+			<item text="Button for a screenshot" description="This button takes a screenshot of the content selected with 'Screenshot of'.">config.plugins.shootyourscreen.buttonchoice</item>
+			<item text="Button for video only" description="This button takes a screenshot of the video without any menus.">config.plugins.shootyourscreen.buttonvideo</item>
+			<item text="Button for OSD only" description="This button takes a screenshot of the menus without the video.">config.plugins.shootyourscreen.buttonosd</item>
+			<item text="Button for picture in picture" description="This button takes a screenshot of the small picture when picture in picture is active.">config.plugins.shootyourscreen.buttonpip</item>
+			<item text="Button for the front display" description="This button takes a screenshot of the front display.">config.plugins.shootyourscreen.buttonlcd</item>
+			<item text="Use a short button press" description="Yes: a short press takes the screenshot and a long press keeps its normal function. No: a long press takes the screenshot. Red, green and yellow always need a long press.">config.plugins.shootyourscreen.switchhelp</item>
+		</if>
+		<item text="Show in the extensions menu" description="Add the ShootYourScreen menu to the extensions menu." restart="gui">config.plugins.shootyourscreen.extensions</item>
+		<item text="Picture" />
+		<item text="Screenshot of" description="Select what the screenshot contains.">config.plugins.shootyourscreen.picturetype</item>
+		<item text="Crop OSD screenshots to the window" description="Cut away the empty area around a window when only the OSD is captured.">config.plugins.shootyourscreen.cropwindow</item>
+		<item text="Delay in seconds" description="Wait before the screenshot is taken, for example to open a menu first.">config.plugins.shootyourscreen.delay</item>
+		<item text="Format for screenshots" description="jpg is small and fast, png has no loss of quality, bmp is not compressed.">config.plugins.shootyourscreen.pictureformat</item>
+		<if conditional="config.plugins.shootyourscreen.pictureformat.value == '-j'">
+			<item text="Quality of jpg picture" description="Higher values give better pictures and larger files.">config.plugins.shootyourscreen.jpegquality</item>
+		</if>
+		<item text="Picture size (width)" description="Width of the picture in pixels. More than 1920 pixels are only possible on some UHD receivers, others use 1920.">config.plugins.shootyourscreen.picturesize</item>
+		<item text="Keep the original pixels of SD video" description="No: SD video in 16:9 is scaled to the correct aspect ratio. Yes: it is saved as it is broadcast and looks compressed.">config.plugins.shootyourscreen.keepaspect</item>
+		<item text="Pictures in 5:4 with black bars" description="Add black bars at the top and bottom. This only works for pictures with a width of up to 1350 pixels.">config.plugins.shootyourscreen.letterbox</item>
+		<item text="Smooth scaling" description="Use the slower bicubic scaling for a better picture when the size is changed.">config.plugins.shootyourscreen.bicubic</item>
+		<item text="Files" />
+		<item text="Path for screenshots" description="Press OK to select a drive or folder. When it is missing or full the picture is saved in /tmp and a message is shown.">config.plugins.shootyourscreen.path</item>
+		<item text="Folder name" description="Folder for the screenshots below the selected path. Leave it empty to use the path itself.">config.plugins.shootyourscreen.folder</item>
+		<item text="Start of the file name" description="Date and time are always added to the file name.">config.plugins.shootyourscreen.prefix</item>
+		<item text="Add to the file name" description="Add the channel, the event or the title of the open window to the file name.">config.plugins.shootyourscreen.nameinfo</item>
+		<item text="After the screenshot" />
+		<item text="Animation" description="Flash the screen and shrink the picture into the corner after the screenshot. The picture replaces the message about the saved file.">config.plugins.shootyourscreen.animation</item>
+		<item text="Show the picture" description="Show the picture after the screenshot, it can be deleted or edited there.">config.plugins.shootyourscreen.preview</item>
+		<item text="Timeout for info message" description="How long the message about the saved file is shown. Errors are always shown.">config.plugins.shootyourscreen.timeout</item>
+	</setup>
+</setupxml>
