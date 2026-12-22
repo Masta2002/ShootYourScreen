@@ -17,16 +17,23 @@ def activePip(session):
 	return pip if pip and getattr(pip, "pipservice", None) else None
 
 
+def streamUrl(reference):
+	"""Return the address of a channel at the stream server, None for streams and recordings."""
+	fields = reference.split(":")
+	if len(fields) < 10 or fields[0] != "1" or (len(fields) > 10 and fields[10]):
+		return None
+	return f"{STREAM}{':'.join(fields[:10])}:"
+
+
 def pipCommand(session, path):
 	"""Return the command that saves the small picture, None when it is not possible."""
 	pip = activePip(session)
 	if not pip or not exists(FFMPEG):
 		return None
 	reference = pip.getCurrentServiceReference() if hasattr(pip, "getCurrentServiceReference") else pip.getCurrentService()
-	fields = reference.toString().split(":") if reference else []
-	if len(fields) < 10 or fields[0] != "1" or (len(fields) > 10 and fields[10]):  # Only channels, no streams and recordings.
+	url = streamUrl(reference.toString()) if reference else None
+	if not url:
 		return None
-	url = f"{STREAM}{':'.join(fields[:10])}:"
 	return f"{FFMPEG} -nostdin -v error -analyzeduration 1000000 -probesize 3000000 -skip_frame nokey -i {quote(url)} -an -sn -dn -frames:v 1 -vf scale=iw*sar:ih,setsar=1 -compression_level 1 -y {quote(path)}"
 
 

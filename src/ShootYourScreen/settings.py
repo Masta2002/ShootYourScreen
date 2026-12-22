@@ -127,4 +127,7 @@ settings.buttonvideo = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NON
 settings.buttonosd = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
 settings.buttonlcd = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
 settings.buttonpip = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
+settings.buttonrecord = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
+settings.recordmode = ConfigSelection(default="all", choices=[("all", _("OSD + Video")), ("tv", _("Video")), ("osd", _("OSD"))])
+settings.recordlength = ConfigSelection(default="10", choices=[(str(minutes), _("%d minutes") % minutes) for minutes in (5, 10, 30, 60)])
 settings.extensions = ConfigYesNo(default=False)

@@ -14,6 +14,7 @@ from .gallery import ScreenshotViewer
 from .pip import pipArea, pipCommand
 from .settings import LONG_ONLY_BUTTONS, settings, writableFolder
 from .tools import cleanName, isComplete, removeFile, runInThread, sizeText, uniquePath
+from .video import screenRecorder
 
 GRAB = "/usr/bin/grab"
 LCD_DUMP = "/tmp/lcd.png"  # Written by enigma2.
@@ -23,6 +24,7 @@ MODE_VIDEO = "-v"
 MODE_OSD = "-o"
 MODE_LCD = "lcd"
 MODE_PIP = "pip"
+MODE_RECORD = "record"
 FLAG_MAKE = 0
 FLAG_BREAK = 1
 FLAG_REPEAT = 2
@@ -80,6 +82,7 @@ class ScreenshotCapture:
 
 	def start(self, session):
 		self.session = session
+		screenRecorder.start(session, self.showMessage, self.fileName)
 		eActionMap.getInstance().bindAction("", -0x7FFFFFFF, self.keyPressed)
 
 	def buttonMode(self, key):
@@ -89,7 +92,8 @@ class ScreenshotCapture:
 			(settings.buttonvideo, MODE_VIDEO),
 			(settings.buttonosd, MODE_OSD),
 			(settings.buttonlcd, MODE_LCD),
-			(settings.buttonpip, MODE_PIP)
+			(settings.buttonpip, MODE_PIP),
+			(settings.buttonrecord, MODE_RECORD)
 		):
 			if button.value == key:
 				return mode
@@ -121,6 +125,9 @@ class ScreenshotCapture:
 		return 1 if wasLong and flag in (FLAG_BREAK, FLAG_REPEAT) else 0
 
 	def capture(self, mode=None, minDelay=0):
+		if screenRecorder.active or mode == MODE_RECORD:  # Every button for screenshots ends the recording.
+			screenRecorder.toggle(delay=minDelay)
+			return True
 		if self.busy:
 			print("[ShootYourScreen] The last screenshot is still in progress.")
 			return False
@@ -322,7 +329,7 @@ class ScreenshotCapture:
 			feedback, self.feedback = self.feedback, None
 			self.session.deleteDialog(feedback)
 
-	def fileName(self):
+	def fileName(self, prefix=None):
 		info = ""
 		try:
 			if settings.nameinfo.value == "window":
@@ -332,7 +339,7 @@ class ScreenshotCapture:
 				info = self.serviceInfo(settings.nameinfo.value == "event")
 		except Exception as err:  # A missing name must not prevent the screenshot.
 			print(f"[ShootYourScreen] No name for the file: {err!r}")
-		parts = [cleanName(settings.prefix.value, 40), cleanName(info), datetime.now().strftime("%Y-%m-%d_%H-%M-%S")]
+		parts = [cleanName(prefix or settings.prefix.value, 40), cleanName(info), datetime.now().strftime("%Y-%m-%d_%H-%M-%S")]
 		return "_".join(part for part in parts if part)
 
 	def serviceInfo(self, event):

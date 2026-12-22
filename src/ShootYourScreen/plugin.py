@@ -19,6 +19,7 @@ from . import PluginLanguageDomain, _
 from .capture import MODE_ALL, MODE_LCD, MODE_OSD, MODE_PIP, MODE_VIDEO, screenshotCapture
 from .gallery import ScreenshotGallery
 from .settings import FALLBACK_PATH, INHIBIT_DIRS, settings, storagePaths
+from .video import RECORD_ALL, RECORD_OSD, RECORD_TV, screenRecorder
 
 TELETEXT_DELAY = 10  # Seconds.
 MENU_CLOSE_DELAY = 800  # ms, the menu must be gone before the screenshot is taken.
@@ -72,6 +73,14 @@ def openMenu(session, **kwargs):
 	def capture(mode, minDelay=MENU_CLOSE_DELAY):
 		return lambda: screenshotCapture.capture(mode, minDelay=minDelay)
 
+	def record():
+		choices = [(_("OSD + Video"), RECORD_ALL), (_("Video"), RECORD_TV), (_("OSD"), RECORD_OSD)]
+		title = _("What should be recorded?\nThe button for screenshots or this menu ends the recording.")
+		session.openWithCallback(lambda choice: choice and screenRecorder.toggle(choice[1], MENU_CLOSE_DELAY), ChoiceBox, title=title, list=choices)
+
+	if screenRecorder.active:
+		screenRecorder.toggle()
+		return
 	choices = [
 		(_("Screenshot of OSD and video"), capture(MODE_ALL)),
 		(_("Screenshot of the video"), capture(MODE_VIDEO)),
@@ -81,6 +90,7 @@ def openMenu(session, **kwargs):
 	]
 	if getattr(session, "pipshown", False):
 		choices.append((_("Screenshot of picture in picture"), capture(MODE_PIP)))
+	choices.append((_("Record a video"), record))
 	choices.append((_("Show screenshots"), lambda: session.open(ScreenshotGallery)))
 	choices.append((_("Settings"), lambda: session.open(ShootYourScreenSetup)))
 	session.openWithCallback(selected, ChoiceBox, title="ShootYourScreen", list=choices)
