@@ -32,6 +32,7 @@
 		<item text="Folder name" description="Folder for the screenshots below the selected path. Leave it empty to use the path itself.">config.plugins.shootyourscreen.folder</item>
 		<item text="Start of the file name" description="Date and time are always added to the file name.">config.plugins.shootyourscreen.prefix</item>
 		<item text="Add to the file name" description="Add the channel, the event or the title of the open window to the file name.">config.plugins.shootyourscreen.nameinfo</item>
+		<item text="Largest number of screenshots" description="When there are more, the oldest ones are deleted after every screenshot. Edited or renamed pictures and videos are kept and not counted.">config.plugins.shootyourscreen.maxfiles</item>
 		<item text="After the screenshot" />
 		<item text="Animation" description="Flash the screen and shrink the picture into the corner after the screenshot. The picture replaces the message about the saved file.">config.plugins.shootyourscreen.animation</item>
 		<item text="Show the picture" description="Show the picture after the screenshot, it can be deleted or edited there.">config.plugins.shootyourscreen.preview</item>

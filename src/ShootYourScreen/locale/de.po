@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 02:17+0100\n"
+"POT-Creation-Date: 2026-12-23 09:21+0100\n"
 "PO-Revision-Date: 2012-08-05 13:26+0100\n"
 "Last-Translator: plnick\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,6 +106,9 @@ msgstr "Abbrechen"
 
 msgid "Change size"
 msgstr "Größe ändern"
+
+msgid "Change the quality of the jpg picture"
+msgstr "Qualität des jpg-Bildes ändern"
 
 msgid "Channel"
 msgstr "Sender"
@@ -224,6 +227,9 @@ msgstr "Originalpixel bei SD-Video beibehalten"
 msgid "Keep the picture"
 msgstr "Bild behalten"
 
+msgid "Largest number of screenshots"
+msgstr "Höchstzahl an Screenshots"
+
 msgid "List"
 msgstr "Liste"
 
@@ -260,6 +266,9 @@ msgstr "Stumm"
 msgid "New name for the picture"
 msgstr "Neuer Name für das Bild"
 
+msgid "No limit"
+msgstr "Unbegrenzt"
+
 msgid "No: SD video in 16:9 is scaled to the correct aspect ratio. Yes: it is saved as it is broadcast and looks compressed."
 msgstr "Nein: SD-Video in 16:9 wird auf das richtige Seitenverhältnis skaliert. Ja: Es wird so gespeichert, wie es gesendet wird, und sieht gestaucht aus."
 
@@ -280,6 +289,13 @@ msgstr "Nur Fernsehsender können aufgenommen werden, keine Streams und Aufnahme
 
 msgid "Open the menu"
 msgstr "Menü öffnen"
+
+msgid "Open what you want to capture, then press TEXT, HELP or a volume button."
+msgstr "Gewünschte Ansicht öffnen, dann TEXT, HELP oder eine Lautstärketaste drücken."
+
+#, python-format
+msgid "Own button: %s"
+msgstr "Eigene Taste: %s"
 
 msgid "PVR"
 msgstr "PVR"
@@ -310,6 +326,18 @@ msgstr "Portal"
 
 msgid "Press OK to select a drive or folder. When it is missing or full the picture is saved in /tmp and a message is shown."
 msgstr "Mit OK ein Laufwerk oder einen Ordner auswählen. Fehlt das Ziel oder ist es voll, wird das Bild in /tmp gespeichert und eine Meldung angezeigt."
+
+msgid "Press an own button..."
+msgstr "Eigene Taste drücken ..."
+
+msgid ""
+"Press the button that you want to use.\n"
+"\n"
+"EXIT: Cancel"
+msgstr ""
+"Gewünschte Taste drücken.\n"
+"\n"
+"EXIT: Abbrechen"
 
 msgid "Quality of jpg picture"
 msgstr "Qualität der jpg-Bilder"
@@ -391,6 +419,9 @@ msgid ""
 msgstr ""
 "Screenshot gespeichert als:\n"
 "%s"
+
+msgid "Screenshot with the next press of a button"
+msgstr "Screenshot beim nächsten Tastendruck"
 
 msgid "Screenshots"
 msgstr "Screenshots"
@@ -479,6 +510,16 @@ msgstr "Text"
 msgid "Text at the top left corner of the frame"
 msgstr "Text an der linken oberen Ecke des Rahmens"
 
+#, python-format
+msgid ""
+"The button %s is needed for other functions. Press another one.\n"
+"\n"
+"EXIT: Cancel"
+msgstr ""
+"Die Taste %s wird für andere Funktionen gebraucht. Bitte eine andere drücken.\n"
+"\n"
+"EXIT: Abbrechen"
+
 msgid "The channel can't be recorded."
 msgstr "Der Sender kann nicht aufgenommen werden."
 
@@ -553,6 +594,14 @@ msgstr "Das Video konnte nicht erstellt werden."
 msgid "There are no screenshots yet."
 msgstr "Es gibt noch keine Screenshots."
 
+#, python-format
+msgid ""
+"This button is already used for:\n"
+"%s"
+msgstr ""
+"Diese Taste ist schon vergeben für:\n"
+"%s"
+
 msgid "This button starts a video recording. Every button for screenshots ends it."
 msgstr "Diese Taste startet eine Videoaufnahme. Jede Taste für Screenshots beendet sie."
 
@@ -573,6 +622,16 @@ msgstr "Diese Taste nimmt nur das Videobild ohne Menüs auf."
 
 msgid "This format can't be edited."
 msgstr "Dieses Format kann nicht bearbeitet werden."
+
+#, python-format
+msgid ""
+"This function needs Pillow, which is missing on this receiver. Install it in a terminal with:\n"
+"%s\n"
+"Then restart the GUI."
+msgstr ""
+"Diese Funktion braucht Pillow, das auf diesem Receiver fehlt. Installation im Terminal mit:\n"
+"%s\n"
+"Danach die GUI neu starten."
 
 msgid "Timeout for info message"
 msgstr "Anzeigedauer der Meldung"
@@ -627,6 +686,9 @@ msgid ""
 msgstr ""
 "Was soll aufgenommen werden?\n"
 "Die Taste für Screenshots oder dieses Menü beendet die Aufnahme."
+
+msgid "When there are more, the oldest ones are deleted after every screenshot. Edited or renamed pictures and videos are kept and not counted."
+msgstr "Sind es mehr, werden nach jedem Screenshot die ältesten gelöscht. Bearbeitete oder umbenannte Bilder und Videos bleiben erhalten und zählen nicht mit."
 
 msgid "Where should the arrow point to?"
 msgstr "Wohin soll der Pfeil zeigen?"

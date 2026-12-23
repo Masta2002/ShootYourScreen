@@ -1,9 +1,11 @@
-from os import remove
-from os.path import exists, getsize, join
-from re import sub
+from os import listdir, remove
+from os.path import exists, getmtime, getsize, join
+from re import compile as compilePattern, escape, sub
 
 from enigma import getDesktop
 from twisted.internet import reactor
+
+from . import _
 
 PNG_END = b"IEND\xaeB`\x82"
 JPEG_END = b"\xff\xd9"
@@ -60,6 +62,25 @@ def removeFile(path):
 	except OSError as err:
 		print(f"[ShootYourScreen] '{path}' can't be removed: {err}")
 		return False
+
+
+def removeOldest(folder, prefix, limit, newest):
+	"""Keep only the given number of screenshots. Files that don't have the name of a new screenshot are never touched."""
+	start = f"{escape(prefix)}_" if prefix else ""
+	pattern = compilePattern(rf"{start}(?:.*_)?\d{{4}}-\d\d-\d\d_\d\d-\d\d-\d\d(?:_\d+)?\.(?:jpg|png|bmp)")
+	files = []
+	for name in listdir(folder):
+		path = join(folder, name)
+		if path != newest and pattern.fullmatch(name):
+			files.append((getmtime(path), path))
+	files.sort(reverse=True)
+	for changed, path in files[limit - 1:]:
+		if removeFile(path):
+			print(f"[ShootYourScreen] Removed the old screenshot '{path}'.")
+
+
+def pillowText():
+	return _("This function needs Pillow, which is missing on this receiver. Install it in a terminal with:\n%s\nThen restart the GUI.") % "opkg update && opkg install python3-pillow"
 
 
 def sizeText(path):

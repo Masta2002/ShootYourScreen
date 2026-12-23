@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ShootYourScreen\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 02:17+0100\n"
+"POT-Creation-Date: 2026-12-23 09:21+0100\n"
 "PO-Revision-Date: 2015-05-28 22:10+0100\n"
 "Last-Translator: smokey\n"
 "Language-Team: Dutch\n"
@@ -101,6 +101,9 @@ msgid "Cancel"
 msgstr ""
 
 msgid "Change size"
+msgstr ""
+
+msgid "Change the quality of the jpg picture"
 msgstr ""
 
 msgid "Channel"
@@ -218,6 +221,9 @@ msgstr ""
 msgid "Keep the picture"
 msgstr ""
 
+msgid "Largest number of screenshots"
+msgstr ""
+
 msgid "List"
 msgstr ""
 
@@ -254,6 +260,9 @@ msgstr "Mute"
 msgid "New name for the picture"
 msgstr ""
 
+msgid "No limit"
+msgstr ""
+
 msgid "No: SD video in 16:9 is scaled to the correct aspect ratio. Yes: it is saved as it is broadcast and looks compressed."
 msgstr ""
 
@@ -273,6 +282,13 @@ msgid "Only TV channels can be recorded, but no streams and recordings. The menu
 msgstr ""
 
 msgid "Open the menu"
+msgstr ""
+
+msgid "Open what you want to capture, then press TEXT, HELP or a volume button."
+msgstr ""
+
+#, python-format
+msgid "Own button: %s"
 msgstr ""
 
 msgid "PVR"
@@ -303,6 +319,15 @@ msgid "Portal"
 msgstr ""
 
 msgid "Press OK to select a drive or folder. When it is missing or full the picture is saved in /tmp and a message is shown."
+msgstr ""
+
+msgid "Press an own button..."
+msgstr ""
+
+msgid ""
+"Press the button that you want to use.\n"
+"\n"
+"EXIT: Cancel"
 msgstr ""
 
 msgid "Quality of jpg picture"
@@ -385,6 +410,9 @@ msgid ""
 msgstr ""
 "Screenshot met success opgeslagen als:\n"
 "%s"
+
+msgid "Screenshot with the next press of a button"
+msgstr ""
 
 msgid "Screenshots"
 msgstr ""
@@ -473,6 +501,13 @@ msgstr "Text"
 msgid "Text at the top left corner of the frame"
 msgstr ""
 
+#, python-format
+msgid ""
+"The button %s is needed for other functions. Press another one.\n"
+"\n"
+"EXIT: Cancel"
+msgstr ""
+
 msgid "The channel can't be recorded."
 msgstr ""
 
@@ -539,6 +574,12 @@ msgstr ""
 msgid "There are no screenshots yet."
 msgstr ""
 
+#, python-format
+msgid ""
+"This button is already used for:\n"
+"%s"
+msgstr ""
+
 msgid "This button starts a video recording. Every button for screenshots ends it."
 msgstr ""
 
@@ -558,6 +599,13 @@ msgid "This button takes a screenshot of the video without any menus."
 msgstr ""
 
 msgid "This format can't be edited."
+msgstr ""
+
+#, python-format
+msgid ""
+"This function needs Pillow, which is missing on this receiver. Install it in a terminal with:\n"
+"%s\n"
+"Then restart the GUI."
 msgstr ""
 
 msgid "Timeout for info message"
@@ -608,6 +656,9 @@ msgstr ""
 msgid ""
 "What should be recorded?\n"
 "The button for screenshots or this menu ends the recording."
+msgstr ""
+
+msgid "When there are more, the oldest ones are deleted after every screenshot. Edited or renamed pictures and videos are kept and not counted."
 msgstr ""
 
 msgid "Where should the arrow point to?"

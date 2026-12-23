@@ -95,8 +95,9 @@ Package name: `enigma2-plugin-extensions-shootyourscreen`
 **Take screenshots**
 - Menus and video together, only the video or only the menus. Menus can be cropped to the open window.
 - Picture in picture and the front display have their own buttons.
-- Every function can have its own button, with a short or a long press. All functions are also in the menu of the plugin. Taking a screenshot and opening the gallery can be assigned in the button setup of the image.
+- Every function can have its own button, with a short or a long press. Select it from the list or press any other button of your remote control. All functions are also in the menu of the plugin. Taking a screenshot and opening the gallery can be assigned in the button setup of the image.
 - With a delay, for example for the teletext or for a menu that has to be opened first.
+- With the next press of TEXT, HELP or a volume button: open what you want to capture and take your time.
 - As jpg, png or bmp, in the size you want, on some UHD receivers with more than 1920 pixels.
 - A flash and a shrinking picture show that the screenshot was taken.
 
@@ -111,12 +112,14 @@ Package name: `enigma2-plugin-extensions-shootyourscreen`
 
 **Editor**
 - Crop, rotate, reduce the size, make brighter, darker or sharper.
+- Change the jpg quality, with preview and the size of the file.
 - Pixelate or blacken private data, add a red border, an arrow or a text.
 - Undo changes. The result is saved as a copy, the original stays as it is.
 
 **Files and settings**
 - Free choice of drive, folder and start of the file name. The channel, the event or the title of the window can be added to the name.
 - When the drive is missing or full, screenshots are saved in `/tmp`.
+- On request only the newest screenshots are kept, the oldest are deleted.
 - The settings are also available in OpenWebif.
 
 ### 🎮 How to use
