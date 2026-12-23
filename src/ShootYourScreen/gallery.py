@@ -15,7 +15,6 @@ from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 
 from . import _
-from .editor import ScreenshotEditor
 from .settings import FALLBACK_PATH, folderName, screenshotFolder
 from .tools import cleanName, removeFile, scaledSkin, sizeText
 
@@ -146,6 +145,7 @@ class ScreenshotViewer(Screen, HelpableScreen, PictureView):
 			self.session.open(MessageBox, _("The file can't be deleted."), MessageBox.TYPE_ERROR, timeout=5)
 
 	def edit(self):
+		from .editor import ScreenshotEditor
 		self.session.openWithCallback(self.edited, ScreenshotEditor, self.path)
 
 	def edited(self, path=None):
@@ -295,6 +295,7 @@ class ScreenshotGallery(Screen, HelpableScreen, PictureView):
 		if splitext(path)[1].lower() not in EDITABLE:
 			self.session.open(MessageBox, _("This format can't be edited."), MessageBox.TYPE_INFO, timeout=5)
 			return
+		from .editor import ScreenshotEditor
 		self.session.openWithCallback(self.reload, ScreenshotEditor, path)
 
 	def pictures(self):

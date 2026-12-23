@@ -10,11 +10,9 @@ from ServiceReference import ServiceReference
 from Tools.Notifications import AddNotification
 
 from . import _
-from .feedback import ScreenshotFeedback, screenLocked
-from .gallery import ScreenshotViewer
 from .pip import pipArea, pipCommand
 from .settings import LONG_ONLY_BUTTONS, settings, writableFolder
-from .tools import cleanName, isComplete, pillowText, removeFile, removeOldest, runInThread, sizeText, uniquePath
+from .tools import cleanName, isComplete, pillowText, removeFile, removeOldest, runInThread, screenLocked, sizeText, uniquePath
 from .video import screenRecorder
 
 GRAB = "/usr/bin/grab"
@@ -34,6 +32,7 @@ MAX_WIDTH = 1920  # Only some UHD receivers can grab more.
 TIMEOUT = 60  # Seconds, grab can hang when the video decoder has a problem.
 PIP_TIMEOUT = 12  # Seconds, the screenshot is saved without the small picture then.
 HIDE_DELAY = 200  # ms, the picture of the last screenshot must be gone.
+MENU_CLOSE_DELAY = 800  # ms, the menu must be gone before the screenshot is taken.
 WAIT_BUTTONS = (114, 115, 138, 388)  # Volume, help and text: no screen needs them to get to the place for the screenshot.
 WAIT_TIMEOUT = 180  # Seconds
 WAIT_MESSAGE = 6  # Seconds
@@ -356,6 +355,7 @@ class ScreenshotCapture:
 	def flash(self):
 		self.closeFeedback()
 		if settings.animation.value and not screenLocked():
+			from .feedback import ScreenshotFeedback  # Not needed at the start of enigma2.
 			self.feedback = self.session.instantiateDialog(ScreenshotFeedback, self.feedbackFinished)
 			self.feedback.flash()
 
@@ -429,6 +429,7 @@ class ScreenshotCapture:
 			self.openPreview(path)
 
 	def openPreview(self, path):
+		from .gallery import ScreenshotViewer  # Not needed at the start of enigma2.
 		if self.session.in_exec and not screenLocked():
 			self.session.open(ScreenshotViewer, path)
 		else:

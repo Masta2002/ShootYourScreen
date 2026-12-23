@@ -1,0 +1,722 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the ShootYourScreen package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ShootYourScreen\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 09:21+0100\n"
+"PO-Revision-Date: 2026-12-23 17:17+0100\n"
+"Last-Translator: Milan Koljanin <lane58@gmail.com>\n"
+"Language-Team: \n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.8\n"
+
+#, python-format
+msgid "%d files can't be deleted."
+msgstr "%d fajlova ne može da se obriše."
+
+#, python-format
+msgid "%d marked"
+msgstr "%d označeno"
+
+#, python-format
+msgid "%d minutes"
+msgstr "%d minuta"
+
+#, python-format
+msgid "%d seconds"
+msgstr "%d sekundi"
+
+msgid "A file with this name already exists."
+msgstr "Fajl sa ovim imenom već postoji."
+
+msgid "AV"
+msgstr "AV"
+
+msgid "Add black bars at the top and bottom. This only works for pictures with a width of up to 1350 pixels."
+msgstr "Dodaj crne trake na vrhu i dnu. Ovo radi samo za slike širine do 1350 piksela."
+
+msgid "Add the ShootYourScreen menu to the extensions menu."
+msgstr "Dodaj meni ShootYourScreen u meni ekstenzija."
+
+msgid "Add the channel, the event or the title of the open window to the file name."
+msgstr "Dodaj kanal, događaj ili naslov otvorenog prozora u ime fajla."
+
+msgid "Add to the file name"
+msgstr "Dodaj u ime fajla"
+
+msgid "After the screenshot"
+msgstr "Posle screenshota"
+
+msgid "Animation"
+msgstr "Animacija"
+
+msgid "Arrow keys and 2/4/6/8 change the size of the frame"
+msgstr "Strelice i 2/4/6/8 menjaju veličinu okvira"
+
+msgid "Arrow keys and 2/4/6/8 move the frame"
+msgstr "Strelice i 2/4/6/8 pomeraju okvir"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Blacken the frame"
+msgstr "Zatamni okvir"
+
+msgid "Blue"
+msgstr "Plava"
+
+msgid "Bottom left corner of the frame"
+msgstr "Donji levi ugao okvira"
+
+msgid "Bottom right corner of the frame"
+msgstr "Donji desni ugao okvira"
+
+msgid "Brighter"
+msgstr "Svetlije"
+
+msgid "Button for OSD only"
+msgstr "Dugme samo za OSD"
+
+msgid "Button for a screenshot"
+msgstr "Dugme za snimak ekrana"
+
+msgid "Button for a video recording"
+msgstr "Dugme za snimanje videa"
+
+msgid "Button for picture in picture"
+msgstr "Dugme za sliku u slici"
+
+msgid "Button for the front display"
+msgstr "Dugme za prednji displej"
+
+msgid "Button for video only"
+msgstr "Dugme samo za video"
+
+msgid "Buttons"
+msgstr "Dugmad"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Change size"
+msgstr "Promeni veličinu"
+
+msgid "Change the quality of the jpg picture"
+msgstr "Promeni kvalitet jpg slike"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Close the list"
+msgstr "Zatvori listu"
+
+msgid "Close without saving"
+msgstr "Zatvori bez čuvanja"
+
+msgid "Crop OSD screenshots to the window"
+msgstr "Skrati OSD snimke ekrana na prozor"
+
+msgid "Crop to the frame"
+msgstr "Skrati na okvir"
+
+msgid "Cut away the empty area around a window when only the OSD is captured."
+msgstr "Isecite prazno područje oko prozora kada je uhvaćen samo OSD."
+
+msgid "Darker"
+msgstr "Tamnije"
+
+msgid "Date and time are always added to the file name."
+msgstr "Datum i vreme se uvek dodaju u ime fajla."
+
+msgid "Date and time only"
+msgstr "Samo datum i vreme"
+
+msgid "Delay in seconds"
+msgstr "Kašnjenje u sekundama"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+#, python-format
+msgid "Delete %d files?"
+msgstr "Obrisati %d fajlova?"
+
+msgid "Delete the marked files or the current one"
+msgstr "Obriši označene fajlove ili trenutni"
+
+msgid "Delete the picture"
+msgstr "Obriši sliku"
+
+#, python-format
+msgid ""
+"Delete this file?\n"
+"%s"
+msgstr ""
+"Da li da obrišem ovaj fajl?\n"
+"%s"
+
+msgid "Draw a red border"
+msgstr "Nacrtaj crvenu ivicu"
+
+msgid "Draw an arrow"
+msgstr "Nacrtaj strelicu"
+
+msgid "EPG"
+msgstr "EPG"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Edit screenshot"
+msgstr "Uredi snimak ekrana"
+
+msgid "Edit the picture"
+msgstr "Uredi sliku"
+
+msgid "Enable ShootYourScreen"
+msgstr "Omogući ShootYourScreen"
+
+msgid "Event"
+msgstr "Događaj"
+
+msgid "Files"
+msgstr "Fajlovi"
+
+msgid "Flash the screen and shrink the picture into the corner after the screenshot. The picture replaces the message about the saved file."
+msgstr "Zasvetli ekran i smanji sliku u ugao nakon screenshot-a. Slika zamenjuje poruku o sačuvanoj datoteci."
+
+msgid "Folder for the screenshots below the selected path. Leave it empty to use the path itself."
+msgstr "Folder za snimke ekrana ispod izabrane putanje. Ostavite prazno da koristite samu putanju."
+
+msgid "Folder name"
+msgstr "Ime fascikle"
+
+msgid "Format for screenshots"
+msgstr "Format za snimke ekrana"
+
+msgid "Grabbing Screenshot failed !!!"
+msgstr "Snimanje ekrana nije uspelo !!!"
+
+msgid "Green"
+msgstr "Zelena"
+
+msgid "Help"
+msgstr "Pomoć"
+
+msgid "Higher values give better pictures and larger files."
+msgstr "Više vrednosti daju bolje slike i veće fajlove."
+
+msgid "How long the message about the saved file is shown. Errors are always shown."
+msgstr "Koliko dugo se prikazuje poruka o sačuvanoj datoteci. Greške se uvek prikazuju."
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Keep"
+msgstr "Zadrži"
+
+msgid "Keep the original pixels of SD video"
+msgstr "Zadrži originalne piksele SD videa"
+
+msgid "Keep the picture"
+msgstr "Zadrži sliku"
+
+msgid "Largest number of screenshots"
+msgstr "Najveći broj snimaka ekrana"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Longest recording"
+msgstr "Najduže snimanje"
+
+msgid "MENU"
+msgstr "MENI"
+
+msgid "Mark"
+msgstr "Označi"
+
+msgid "Mark all"
+msgstr "Označi sve"
+
+msgid "Mark or unmark the picture"
+msgstr "Označi ili odznači sliku"
+
+msgid "Media"
+msgstr "Mediji"
+
+msgid "Move frame"
+msgstr "Pomeri okvir"
+
+msgid "Move the frame or change its size"
+msgstr "Pomeri okvir ili promeni njegovu veličinu"
+
+msgid "Move the frame or change its size in large steps"
+msgstr "Pomeri okvir ili promeni njegovu veličinu u velikim koracima"
+
+msgid "Mute"
+msgstr "Isključi zvuk"
+
+msgid "New name for the picture"
+msgstr "Novi naziv za sliku"
+
+msgid "No limit"
+msgstr "Nema ograničenja"
+
+msgid "No: SD video in 16:9 is scaled to the correct aspect ratio. Yes: it is saved as it is broadcast and looks compressed."
+msgstr "Ne: SD video u 16:9 se skalira na odgovarajući odnos stranica. Da: čuva se onako kako se emituje i izgleda sabijeno."
+
+msgid "None"
+msgstr "Nijedan"
+
+msgid "OK: Functions"
+msgstr "OK: Funkcije"
+
+msgid "OSD"
+msgstr "OSD"
+
+msgid "OSD + Video"
+msgstr "OSD + Video"
+
+msgid "Only TV channels can be recorded, but no streams and recordings. The menus can always be recorded."
+msgstr "Samo TV kanali se mogu snimati, ali ne i tokovi i snimci. Meniji se uvek mogu snimati."
+
+msgid "Open the menu"
+msgstr "Otvori meni"
+
+msgid "Open what you want to capture, then press TEXT, HELP or a volume button."
+msgstr "Otvori šta želiš da snimiš, pa pritisni TEXT, HELP ili dugme za jačinu zvuka."
+
+#, python-format
+msgid "Own button: %s"
+msgstr "Sopstveni taster: %s"
+
+msgid "PVR"
+msgstr "PVR"
+
+msgid "Path for screenshots"
+msgstr "Putanja za snimke ekrana"
+
+msgid "Picture"
+msgstr "Slika"
+
+msgid "Picture in picture is not active."
+msgstr "Slika u slici nije uključena."
+
+msgid "Picture size (width)"
+msgstr "Veličina slike (širina)"
+
+msgid "Pictures in 5:4 with black bars"
+msgstr "Slike u 5:4 sa crnim trakama"
+
+msgid "Pixelate the frame"
+msgstr "Pikselizuj okvir"
+
+msgid "Please wait..."
+msgstr "Molim sačekajte..."
+
+msgid "Portal"
+msgstr "Portal"
+
+msgid "Press OK to select a drive or folder. When it is missing or full the picture is saved in /tmp and a message is shown."
+msgstr "Pritisni OK da izabereš disk ili folder. Kada ga nema ili je pun, slika se sačuva u /tmp i prikaže se poruka."
+
+msgid "Press an own button..."
+msgstr "Pritisni svoje dugme..."
+
+msgid ""
+"Press the button that you want to use.\n"
+"\n"
+"EXIT: Cancel"
+msgstr ""
+"Pritisni dugme koje želiš da koristiš.\n"
+"\n"
+"IZLAZ: Otkaži"
+
+msgid "Quality of jpg picture"
+msgstr "Kvalitet jpg slike"
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Really close without saving the changes?"
+msgstr "Zaista zatvoriti bez čuvanja izmena?"
+
+msgid "Record"
+msgstr "Snimanje"
+
+msgid "Record a video"
+msgstr "Snimaj video"
+
+msgid "Recording of"
+msgstr "Snimanje od"
+
+msgid "Red"
+msgstr "Crvena"
+
+msgid "Reduce the size"
+msgstr "Smanji veličinu"
+
+msgid "Remove all marks"
+msgstr "Ukloni sve oznake"
+
+msgid "Rename"
+msgstr "Preimenovati"
+
+msgid "Rename the picture"
+msgstr "Preimenuj sliku"
+
+msgid "Rotate left"
+msgstr "Okreni levo"
+
+msgid "Rotate right"
+msgstr "Okreni desno"
+
+msgid "Save a copy"
+msgstr "Sačuvaj kopiju"
+
+msgid "Save a copy as jpg"
+msgstr "Sačuvaj kopiju kao jpg"
+
+msgid "Save a copy as png"
+msgstr "Sačuvaj kopiju kao png"
+
+msgid "Screenshot"
+msgstr "Snimak ekrana"
+
+#, python-format
+msgid "Screenshot in %d seconds, for example of the teletext"
+msgstr "Snimak ekrana za %d sekundi, na primer teletekst"
+
+msgid "Screenshot of"
+msgstr "Snimak ekrana od"
+
+msgid "Screenshot of OSD and video"
+msgstr "Snimak ekrana OSD-a i videa"
+
+msgid "Screenshot of picture in picture"
+msgstr "Snimak ekrana od slika u slici"
+
+msgid "Screenshot of the OSD"
+msgstr "Snimak ekrana OSD-a"
+
+msgid "Screenshot of the front display"
+msgstr "Snimak ekrana prednjeg displeja"
+
+msgid "Screenshot of the video"
+msgstr "Snimak ekrana videa"
+
+#, python-format
+msgid ""
+"Screenshot successfully saved as:\n"
+"%s"
+msgstr ""
+"Snimak ekrana je uspešno sačuvan kao:\n"
+"%s"
+
+msgid "Screenshot with the next press of a button"
+msgstr "Snimak ekrana pritiskom na sledeće dugme"
+
+msgid "Screenshots"
+msgstr "Snimak ekrana"
+
+msgid "Select a function"
+msgstr "Izaberi funkciju"
+
+msgid "Select the path for screenshots"
+msgstr "Izaberi putanju za snimak ekrana"
+
+msgid "Select what the button records. Videos with the menus need ffmpeg, they are created after the recording and show one or two pictures of the menus per second."
+msgstr "Izaberi šta dugme snima. Video snimci sa menijima zahtevaju ffmpeg, oni se prave nakon snimanja i prikazuju jednu ili dve slike menija po sekundi."
+
+msgid "Select what the screenshot contains."
+msgstr "Izaberi šta snimak ekrana sadrži."
+
+msgid "Set the frame to the whole picture"
+msgstr "Postavi okvir na celu sliku"
+
+msgid "Settings"
+msgstr "Podešavanja"
+
+msgid "Sharper"
+msgstr "Oštriji"
+
+msgid "ShootYourScreen Setup"
+msgstr "Podešavanje ShootYourScreen-a"
+
+msgid "Show in the extensions menu"
+msgstr "Prikaži u meniju ekstenzija"
+
+msgid "Show screenshots"
+msgstr "Prikaži snimke ekrana"
+
+msgid "Show the picture"
+msgstr "Pokaži sliku"
+
+msgid "Show the picture after the screenshot, it can be deleted or edited there."
+msgstr "Pokaži sliku posle snimka ekrana, tamo možeš da je izbrišeš ili izmeniš."
+
+msgid "Show the picture on the full screen or play the video"
+msgstr "Prikaži sliku preko celog ekrana ili pusti video"
+
+msgid "Show the pictures on the full screen"
+msgstr "Pokaži slike na celom ekranu"
+
+msgid "Show thumbnails"
+msgstr "Prikaži sličice"
+
+msgid "Skin resolution"
+msgstr "Rezolucija skina"
+
+msgid "Smooth scaling"
+msgstr "Glatko skaliranje"
+
+msgid ""
+"Sorry, your device for screenshots is not writeable.\n"
+"\n"
+"Please choose another one."
+msgstr ""
+"Žao nam je, tvoj uređaj za snimke ekrana nije moguće pisati.\n"
+"\n"
+"Molim te, izaberi neki drugi."
+
+msgid "Start of the file name"
+msgstr "Početak imena fajla"
+
+msgid "Start slideshow"
+msgstr "Pokreni prezentaciju"
+
+msgid "Subtitle"
+msgstr "Titl"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "Take a screenshot"
+msgstr "Napravite snimak ekrana"
+
+msgid "Take screenshots with the buttons selected below. The menu of the plugin works without them."
+msgstr "Napravite snimke ekrana sa dugmadima odabranim ispod. Meni plugina radi i bez njih."
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Text at the top left corner of the frame"
+msgstr "Tekst u gornjem levom uglu okvira"
+
+#, python-format
+msgid ""
+"The button %s is needed for other functions. Press another one.\n"
+"\n"
+"EXIT: Cancel"
+msgstr ""
+"Dugme %s je potrebno za druge funkcije. Pritisni nešto drugo.\n"
+"\n"
+"IZLAZ: Otkaži"
+
+msgid "The channel can't be recorded."
+msgstr "Ne može se snimiti kanal."
+
+msgid "The channel was changed."
+msgstr "Kanal je promenjen."
+
+msgid "The file can't be deleted."
+msgstr "Fajl ne može da se obriše."
+
+#, python-format
+msgid ""
+"The file can't be renamed:\n"
+"%s"
+msgstr ""
+"Ne može se promeniti ime fajla:\n"
+"%s"
+
+msgid "The front display can't be captured."
+msgstr "Prednji ekran se ne može snimiti."
+
+#, python-format
+msgid ""
+"The function failed:\n"
+"%s"
+msgstr ""
+"Funkcija nije uspela:\n"
+"%s"
+
+msgid "The last video is still being created."
+msgstr "Poslednji video se još uvek pravi."
+
+msgid "The menus could not be added to the video."
+msgstr "Meniji nisu mogli da se dodaju videu."
+
+#, python-format
+msgid ""
+"The picture can't be edited:\n"
+"%s"
+msgstr ""
+"Sliku nije moguće izmeniti:\n"
+"%s"
+
+#, python-format
+msgid ""
+"The picture can't be saved:\n"
+"%s"
+msgstr ""
+"Sliku nije moguće sačuvati:\n"
+"%s"
+
+msgid "The receiver is too slow for UHD with menus. Record the video or the menus only."
+msgstr "Prijemnik je previše spor za UHD sa menijima. Snimi video ili samo menije."
+
+msgid "The recording ends after this time."
+msgstr "Snimanje se završava nakon ovog vremena."
+
+msgid "The recording has ended. The video is now being created, this takes longer than the recording."
+msgstr "Snimanje je završeno. Video se sada pravi, to traje duže nego samo snimanje."
+
+msgid "The selected drive is missing, full or write protected."
+msgstr "Odabrani disk nedostaje, pun je ili zaštićen od pisanja."
+
+msgid "The small picture can't be captured. This needs ffmpeg and a channel in the small picture."
+msgstr "Malu sliku ne može da uhvati. Za ovo je potreban ffmpeg i kanal u maloj slici."
+
+msgid "The stream of the channel has ended."
+msgstr "Tok kanala je završen."
+
+msgid "The video could not be created."
+msgstr "Video nije mogao da bude kreiran."
+
+msgid "There are no screenshots yet."
+msgstr "Još nema snimaka ekrana."
+
+#, python-format
+msgid ""
+"This button is already used for:\n"
+"%s"
+msgstr ""
+"Ovaj taster se već koristi za:\n"
+"%s"
+
+msgid "This button starts a video recording. Every button for screenshots ends it."
+msgstr "Ovaj taster pokreće snimanje videa. Svaki taster za snimke ekrana ga završava."
+
+msgid "This button takes a screenshot of the content selected with 'Screenshot of'."
+msgstr "Ovaj taster pravi snimak ekrana sadržaja koji je izabran pomoću 'Snimak ekrana'."
+
+msgid "This button takes a screenshot of the front display."
+msgstr "Ovaj taster pravi snimak ekrana prednjeg displeja."
+
+msgid "This button takes a screenshot of the menus without the video."
+msgstr "Ovaj taster pravi snimak menija bez videa."
+
+msgid "This button takes a screenshot of the small picture when picture in picture is active."
+msgstr "Ovaj taster pravi snimak ekrana male slike kada je slika u slici aktivna."
+
+msgid "This button takes a screenshot of the video without any menus."
+msgstr "Ovaj taster pravi snimak videa bez ikakvih menija."
+
+msgid "This format can't be edited."
+msgstr "Ovaj format se ne može menjati."
+
+#, python-format
+msgid ""
+"This function needs Pillow, which is missing on this receiver. Install it in a terminal with:\n"
+"%s\n"
+"Then restart the GUI."
+msgstr ""
+"Ova funkcija zahteva Pillow, koji nedostaje na ovom uređaju. Instaliraj ga u terminalu sa:\n"
+"%s\n"
+"Onda ponovo pokreni GUI."
+
+msgid "Timeout for info message"
+msgstr "Vreme za info poruku"
+
+msgid "Timer"
+msgstr "Tajmer"
+
+msgid "Top left corner of the frame"
+msgstr "Gornji levi ugao okvira"
+
+msgid "Top right corner of the frame"
+msgstr "Gornji desni ugao okvira"
+
+msgid "Undo"
+msgstr "Poništi"
+
+msgid "Undo the last change"
+msgstr "Poništi poslednju promenu"
+
+msgid "Use a short button press"
+msgstr "Samo kratko pritisni dugme"
+
+msgid "Use the slower bicubic scaling for a better picture when the size is changed."
+msgstr "Koristi sporiju bikubno skaliranje za bolju sliku kada se menja veličina."
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Video mode"
+msgstr "Video režim"
+
+msgid "Video recording (experimental)"
+msgstr "Snimanje videa (eksperimentalno)"
+
+#, python-format
+msgid ""
+"Video successfully saved as:\n"
+"%s"
+msgstr ""
+"Video je uspešno sačuvan kao:\n"
+"%s"
+
+msgid "Videos with menus need ffmpeg."
+msgstr "Video snimci sa menijima zahtevaju ffmpeg."
+
+msgid "Wait before the screenshot is taken, for example to open a menu first."
+msgstr "Sačekaj pre nego što se napravi snimak ekrana, na primer da prvo otvoriš meni."
+
+msgid ""
+"What should be recorded?\n"
+"The button for screenshots or this menu ends the recording."
+msgstr ""
+"Šta bi trebalo da se snimi?\n"
+"Dugme za snimanje ekrana ili ovaj meni zaustavlja snimanje."
+
+msgid "When there are more, the oldest ones are deleted after every screenshot. Edited or renamed pictures and videos are kept and not counted."
+msgstr "Kada ih ima više, najstarije se brišu posle svakog snimka ekrana. Izmenjene ili preimenovane slike i video snimci se čuvaju i ne računaju se."
+
+msgid "Where should the arrow point to?"
+msgstr "Gde treba da pokazuje strelica?"
+
+msgid "Width of the picture in pixels. More than 1920 pixels are only possible on some UHD receivers, others use 1920."
+msgstr "Širina slike u pikselima. Više od 1920 piksela je moguće samo na nekim UHD prijemnicima, drugi koriste 1920."
+
+msgid "Window title"
+msgstr "Naslov prozora"
+
+msgid "Write a text"
+msgstr "Napiši tekst"
+
+msgid "Yellow"
+msgstr "Žuta"
+
+msgid "Yes: a short press takes the screenshot and a long press keeps its normal function. No: a long press takes the screenshot. Red, green and yellow always need a long press."
+msgstr "Da: kratko pritiskanje pravi snimak ekrana, a dugo zadržavanje zadržava normalnu funkciju. Ne: dugo pritiskanje pravi snimak ekrana. Crveno, zeleno i žuto uvek zahtevaju dugo pritiskanje."
+
+msgid "jpg is small and fast, png has no loss of quality, bmp is not compressed."
+msgstr "jpg je mali i brz, png nema gubitak kvaliteta, bmp nije kompresovan."
+
+msgid "make Screenshots"
+msgstr "napravi Snimak ekrana"
+
+msgid "no message"
+msgstr "bez poruke"
+
+msgid "no timeout"
+msgstr "bez prekida"

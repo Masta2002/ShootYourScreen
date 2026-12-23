@@ -2,13 +2,18 @@ from os import listdir, remove
 from os.path import exists, getmtime, getsize, join
 from re import compile as compilePattern, escape, sub
 
-from enigma import getDesktop
+from enigma import eRCInput, getDesktop
 from twisted.internet import reactor
 
 from . import _
 
 PNG_END = b"IEND\xaeB`\x82"
 JPEG_END = b"\xff\xd9"
+
+
+def screenLocked():
+	"""Plugins like the teletext draw on their own and enigma2 gets no keys until they are closed."""
+	return bool(eRCInput.getInstance().islocked())
 
 
 def scaledSkin(skin):

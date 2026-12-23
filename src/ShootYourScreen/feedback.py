@@ -1,4 +1,4 @@
-from enigma import ePoint, eRCInput, eSize, eTimer, gRGB, getDesktop
+from enigma import ePoint, eSize, eTimer, gRGB, getDesktop
 
 from Components.Label import Label
 from Screens.Screen import Screen
@@ -10,11 +10,6 @@ FLASH_TIME = 120  # ms
 STEP_TIME = 40  # ms
 STEPS = 8
 STAY_TIME = 2500  # ms
-
-
-def screenLocked():
-	"""Plugins like the teletext draw on their own and enigma2 gets no keys until they are closed."""
-	return bool(eRCInput.getInstance().islocked())
 
 
 class ScreenshotFeedback(Screen, PictureView):
