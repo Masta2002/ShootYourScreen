@@ -1,4 +1,5 @@
 """Picture functions, they need Pillow and nothing from enigma2."""
+from io import BytesIO
 from os import remove, replace
 from os.path import exists, splitext
 
@@ -16,11 +17,26 @@ def loadImage(path):
 		return image.convert("RGBA" if image.mode in ("LA", "PA") or "transparency" in image.info else "RGB")
 
 
+def jpegOptions(quality):
+	return {"quality": min(quality, 95), "subsampling": 0 if quality >= 90 else 2}
+
+
+def jpegData(image, quality):
+	"""The same data that saveImage writes into a jpg file."""
+	buffer = BytesIO()
+	onBlack(image).save(buffer, "JPEG", **jpegOptions(quality))
+	return buffer.getvalue()
+
+
+def jpegSizes(image, qualities):
+	return [len(jpegData(image, quality)) for quality in qualities]
+
+
 def saveImage(image, path, quality=90):
 	kind = FORMATS[splitext(path)[1].lower()]
 	if kind != "PNG" and image.mode != "RGB":
 		image = onBlack(image)
-	options = {"JPEG": {"quality": min(quality, 95), "subsampling": 0 if quality >= 90 else 2}, "PNG": {"compress_level": 3}}.get(kind, {})
+	options = {"JPEG": jpegOptions(quality), "PNG": {"compress_level": 3}}.get(kind, {})
 	part = f"{path}.part"
 	try:
 		image.save(part, kind, **options)
@@ -31,6 +47,8 @@ def saveImage(image, path, quality=90):
 
 
 def onBlack(image):
+	if image.mode == "RGB":
+		return image
 	if image.mode != "RGBA":
 		return image.convert("RGB")
 	result = Image.new("RGB", image.size)
@@ -63,6 +81,14 @@ def renderCanvas(image, size, path):
 	canvas.paste(onBlack(image).resize((width, height), Image.Resampling.BILINEAR), (left, top))
 	canvas.save(path, "JPEG", quality=90)
 	return left, top, width, height
+
+
+def renderResult(image, size, path, quality=None):
+	"""Like renderCanvas, but with the look of the given jpg quality. Also returns the size of that jpg file."""
+	if quality is None:
+		return renderCanvas(image, size, path), None
+	data = jpegData(image, quality)
+	return renderCanvas(loadImage(BytesIO(data)), size, path), len(data)
 
 
 def crop(image, area):

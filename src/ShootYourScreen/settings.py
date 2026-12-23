@@ -1,8 +1,9 @@
 from os import W_OK, access, makedirs, statvfs
 from os.path import isdir, ismount, join, realpath
 
-from Components.config import ConfigDirectory, ConfigEnableDisable, ConfigInteger, ConfigLocations, ConfigSelection, ConfigSubsection, ConfigText, ConfigYesNo, config
+from Components.config import ConfigDirectory, ConfigEnableDisable, ConfigInteger, ConfigLocations, ConfigSelection, ConfigSubsection, ConfigText, ConfigYesNo, choicesList, config
 from Components.Harddisk import harddiskmanager
+from keyids import KEYIDS
 
 from . import _
 
@@ -48,6 +49,42 @@ BUTTONS = [
 	("520", _("Portal"))
 ]
 BUTTONS_OR_NONE = [(NO_BUTTON, _("None"))] + BUTTONS
+BLOCKED_BUTTONS = (  # They are needed everywhere, or enigma2 already uses them before a long press is detected.
+	1, 28, 116, 139, 158, 174, 352, 356,  # Esc, enter, power, menu, back, exit, ok and power2
+	103, 105, 106, 108,  # Arrows
+	*range(2, 12),  # Numbers
+	104, 109, 114, 115, 402, 403  # Page, volume and channel
+)
+
+
+def buttonName(key):
+	name = dict(BUTTONS).get(str(key))
+	if name is None:
+		name = next((name.partition("_")[2] for name, code in KEYIDS.items() if code == int(key)), str(key))
+	return name
+
+
+class ConfigButton(ConfigSelection):
+	"""The list of the usual buttons, extended by the own button of the user."""
+
+	def __init__(self, default):
+		ConfigSelection.__init__(self, choices=list(BUTTONS_OR_NONE), default=default)
+
+	def addButton(self, value):
+		value = str(value)
+		if value.isdecimal() and 0 < int(value) < 1000 and int(value) not in BLOCKED_BUTTONS and value not in dict(BUTTONS):
+			self.choices = choicesList(BUTTONS_OR_NONE[:1] + [(value, _("Own button: %s") % buttonName(value))] + BUTTONS)
+
+	def load(self):
+		if self.saved_value is not None:
+			self.addButton(self.saved_value)
+		ConfigSelection.load(self)
+
+	def setValue(self, value):
+		self.addButton(value)
+		ConfigSelection.setValue(self, value)
+
+	value = property(ConfigSelection.getValue, setValue)
 
 
 def storagePaths():
@@ -104,6 +141,7 @@ settings.path = ConfigDirectory(default="/media/hdd")
 settings.bookmarks = ConfigLocations(default=["/media/hdd", "/media/usb", FALLBACK_PATH])
 settings.folder = ConfigText(default="screenshots", fixed_size=False)
 settings.prefix = ConfigText(default="screenshot", fixed_size=False)
+settings.maxfiles = ConfigSelection(default="0", choices=[("0", _("No limit"))] + [(str(count), str(count)) for count in (10, 20, 50, 100, 200, 500, 1000)])
 settings.nameinfo = ConfigSelection(default="none", choices=[
 	("none", _("Date and time only")),
 	("service", _("Channel")),
@@ -122,12 +160,12 @@ settings.delay = ConfigInteger(default=0, limits=(0, 30))
 settings.animation = ConfigYesNo(default=True)
 settings.preview = ConfigYesNo(default=False)
 settings.timeout = ConfigSelection(default="3", choices=[(str(seconds), _("%d seconds") % seconds) for seconds in (3, 5, 10)] + [("off", _("no message")), ("0", _("no timeout"))])
-settings.buttonchoice = ConfigSelection(default="138", choices=BUTTONS_OR_NONE)
-settings.buttonvideo = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
-settings.buttonosd = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
-settings.buttonlcd = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
-settings.buttonpip = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
-settings.buttonrecord = ConfigSelection(default=NO_BUTTON, choices=BUTTONS_OR_NONE)
+settings.buttonchoice = ConfigButton(default="138")
+settings.buttonvideo = ConfigButton(default=NO_BUTTON)
+settings.buttonosd = ConfigButton(default=NO_BUTTON)
+settings.buttonlcd = ConfigButton(default=NO_BUTTON)
+settings.buttonpip = ConfigButton(default=NO_BUTTON)
+settings.buttonrecord = ConfigButton(default=NO_BUTTON)
 settings.recordmode = ConfigSelection(default="all", choices=[("all", _("OSD + Video")), ("tv", _("Video")), ("osd", _("OSD"))])
 settings.recordlength = ConfigSelection(default="10", choices=[(str(minutes), _("%d minutes") % minutes) for minutes in (5, 10, 30, 60)])
 settings.extensions = ConfigYesNo(default=False)

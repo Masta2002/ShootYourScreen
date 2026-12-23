@@ -13,15 +13,18 @@
 from Plugins.Plugin import PluginDescriptor
 from Screens.ChoiceBox import ChoiceBox
 from Screens.LocationBox import LocationBox
+from Screens.MessageBox import MessageBox
 from Screens.Setup import Setup
 
 from . import PluginLanguageDomain, _
+from .buttons import ButtonCapture
 from .capture import MODE_ALL, MODE_LCD, MODE_OSD, MODE_PIP, MODE_VIDEO, screenshotCapture
 from .gallery import ScreenshotGallery
-from .settings import FALLBACK_PATH, INHIBIT_DIRS, settings, storagePaths
+from .settings import FALLBACK_PATH, INHIBIT_DIRS, NO_BUTTON, ConfigButton, settings, storagePaths
 from .video import RECORD_ALL, RECORD_OSD, RECORD_TV, screenRecorder
 
 TELETEXT_DELAY = 10  # Seconds.
+OWN_BUTTON = "own"
 MENU_CLOSE_DELAY = 800  # ms, the menu must be gone before the screenshot is taken.
 
 
@@ -36,12 +39,16 @@ class ShootYourScreenSetup(Setup):
 		self.createSetup()
 
 	def keySelect(self):
-		if not self.selectPath():
+		if not (self.selectPath() or self.selectButton()):
 			Setup.keySelect(self)
 
 	def keyOK(self):  # openHDF uses this method instead of keySelect.
-		if not self.selectPath():
+		if not (self.selectPath() or self.selectButton()):
 			Setup.keyOK(self)
+
+	def keyMenu(self):  # Opens the same list in some images.
+		if not self.selectButton():
+			Setup.keyMenu(self)
 
 	def selectPath(self):
 		current = self["config"].getCurrent()
@@ -63,6 +70,33 @@ class ShootYourScreenSetup(Setup):
 			settings.path.value = path.rstrip("/") or FALLBACK_PATH
 			self["config"].invalidateCurrent()
 			self.changedEntry()
+
+	def selectButton(self):
+		current = self["config"].getCurrent()
+		if not current or len(current) < 2 or not isinstance(current[1], ConfigButton):
+			return False
+		text, item = current[:2]
+
+		def selected(choice):
+			if choice and choice[1] == OWN_BUTTON:
+				self.session.openWithCallback(assign, ButtonCapture, text)
+			elif choice:
+				assign(choice[1])
+
+		def assign(value):
+			if value is None:
+				return
+			used = [entry[0] for entry in self["config"].getList() if len(entry) > 1 and isinstance(entry[1], ConfigButton) and entry[1] is not item and entry[1].value == value]
+			if used and value != NO_BUTTON:
+				self.session.open(MessageBox, _("This button is already used for:\n%s") % used[0].strip(), MessageBox.TYPE_ERROR, timeout=10)
+				return
+			item.value = value
+			self["config"].invalidateCurrent()
+			self.changedEntry()
+
+		choices = [(_("Press an own button..."), OWN_BUTTON)] + list(zip(item.description, item.choices))
+		self.session.openWithCallback(selected, ChoiceBox, title=text, list=choices, selection=item.getIndex() + 1)
+		return True
 
 
 def openMenu(session, **kwargs):
@@ -86,7 +120,8 @@ def openMenu(session, **kwargs):
 		(_("Screenshot of the video"), capture(MODE_VIDEO)),
 		(_("Screenshot of the OSD"), capture(MODE_OSD)),
 		(_("Screenshot of the front display"), capture(MODE_LCD)),
-		(_("Screenshot in %d seconds, for example of the teletext") % TELETEXT_DELAY, capture(MODE_ALL, TELETEXT_DELAY * 1000))
+		(_("Screenshot in %d seconds, for example of the teletext") % TELETEXT_DELAY, capture(MODE_ALL, TELETEXT_DELAY * 1000)),
+		(_("Screenshot with the next press of a button"), screenshotCapture.waitForButton)
 	]
 	if getattr(session, "pipshown", False):
 		choices.append((_("Screenshot of picture in picture"), capture(MODE_PIP)))

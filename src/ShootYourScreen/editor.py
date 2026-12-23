@@ -14,12 +14,13 @@ from Tools.LoadPixmap import LoadPixmap
 
 from . import _
 from .settings import settings
-from .tools import removeFile, runInThread, scaledSkin, uniquePath
+from .tools import pillowText, removeFile, runInThread, scaledSkin, uniquePath
 
 CANVAS = "/tmp/.shootyourscreen_editor.jpg"
 UNDO_STEPS = 5
 UNDO_PIXELS = 12 * 1920 * 1080 // 2  # About 50 MB, so there are fewer steps for UHD pictures.
 MIN_AREA = 8
+QUALITIES = (100, 90, 80, 60, 40, 20, 10)
 EDGES = ("top", "bottom", "left", "right")
 
 
@@ -46,6 +47,8 @@ class ScreenshotEditor(Screen, HelpableScreen):
 		self.setTitle(_("Edit screenshot"))
 		self.path = path
 		self.picture = None
+		self.quality = None  # The quality from the settings until another one is selected.
+		self.fileSize = None
 		self.history = []
 		self.area = None
 		self.view = None
@@ -97,24 +100,28 @@ class ScreenshotEditor(Screen, HelpableScreen):
 		self.canvasSize = size.width(), size.height()
 		self.canvasPosition = self["canvas"].instance.position().x(), self["canvas"].instance.position().y()
 		self.showFrame(False)
-		self.change(self.load, remember=False)
+		self.change(self.load, self.quality, remember=False)
 
 	def load(self, image):
 		from .imaging import loadImage
 		return loadImage(self.path)
 
-	def change(self, function, *args, remember=True):
+	def apply(self, function, *args):
 		"""Run function(image, *args) in the background and show the result."""
+		self.change(lambda image: function(image, *args), self.quality)
+
+	def change(self, function, quality, remember=True):
 		if self.busy:
 			return
 		self.busy = True
 		self["info"].setText(_("Please wait..."))
+		before = self.picture, self.quality
 		image = self.picture
 
 		def work():
-			from .imaging import renderCanvas
-			result = function(image, *args)
-			return result, renderCanvas(result, self.canvasSize, CANVAS)
+			from .imaging import renderResult
+			result = function(image)
+			return result, renderResult(result, self.canvasSize, CANVAS, quality)
 
 		def done(result, error):
 			if self.closed:
@@ -124,15 +131,16 @@ class ScreenshotEditor(Screen, HelpableScreen):
 			self.busy = False
 			if error:
 				if self.picture is None:
-					self.session.openWithCallback(lambda *args: self.close(None), MessageBox, _("The picture can't be edited:\n%s") % error, MessageBox.TYPE_ERROR, timeout=10)
+					self.session.openWithCallback(lambda *args: self.close(None), MessageBox, pillowText() if isinstance(error, ImportError) else _("The picture can't be edited:\n%s") % error, MessageBox.TYPE_ERROR, timeout=30)
 				else:
 					self.session.open(MessageBox, _("The function failed:\n%s") % error, MessageBox.TYPE_ERROR, timeout=10)
 					self.showInfo()
 				return
 			if remember:
-				self.remember(image)
+				self.remember(before)
 			sizeChanged = image is None or image.size != result[0].size
-			self.picture, self.view = result
+			self.picture, (self.view, self.fileSize) = result
+			self.quality = quality
 			self["canvas"].instance.setPixmap(LoadPixmap(CANVAS, cached=False))
 			if sizeChanged:
 				self.area = (0, 0) + self.picture.size
@@ -140,15 +148,15 @@ class ScreenshotEditor(Screen, HelpableScreen):
 
 		runInThread(work, done)
 
-	def remember(self, image):
-		self.history = (self.history + [image])[-UNDO_STEPS:]
-		while len(self.history) > 1 and sum(entry.width * entry.height for entry in self.history) > UNDO_PIXELS:
+	def remember(self, state):
+		self.history = (self.history + [state])[-UNDO_STEPS:]
+		while len(self.history) > 1 and sum(image.width * image.height for image, quality in self.history) > UNDO_PIXELS:
 			self.history.pop(0)
 
 	def undo(self):
 		if self.history and not self.busy:
-			previous = self.history.pop()
-			self.change(lambda image: previous, remember=False)
+			previous, quality = self.history.pop()
+			self.change(lambda image: previous, quality, remember=False)
 
 	def wholePicture(self):
 		if self.picture and not self.busy:
@@ -211,7 +219,8 @@ class ScreenshotEditor(Screen, HelpableScreen):
 	def showInfo(self):
 		left, top, right, bottom = self.area
 		mode = _("Arrow keys and 2/4/6/8 change the size of the frame") if self.resizing else _("Arrow keys and 2/4/6/8 move the frame")
-		self["info"].setText(f"{basename(self.path)}  {self.picture.width}x{self.picture.height}  |  {right - left}x{bottom - top} @ {left},{top}  |  {mode}")
+		quality = f", jpg {self.quality} %, {max(1, self.fileSize // 1024)} KB" if self.quality else ""
+		self["info"].setText(f"{basename(self.path)}  {self.picture.width}x{self.picture.height}{quality}  |  {right - left}x{bottom - top} @ {left},{top}  |  {mode}")
 
 	def choose(self, title, choices):
 		self.session.openWithCallback(lambda choice: choice and choice[1](), ChoiceBox, title=title, list=choices)
@@ -223,7 +232,7 @@ class ScreenshotEditor(Screen, HelpableScreen):
 		area = self.area
 
 		def run(function, *args):
-			return lambda: self.change(function, *args)
+			return lambda: self.apply(function, *args)
 
 		choices = []
 		if not self.isWholePicture():
@@ -237,6 +246,7 @@ class ScreenshotEditor(Screen, HelpableScreen):
 			(_("Rotate right"), run(imaging.rotate, True)),
 			(_("Rotate left"), run(imaging.rotate, False)),
 			(_("Reduce the size"), self.chooseSize),
+			(_("Change the quality of the jpg picture"), self.measureQualities),
 			(_("Brighter"), run(imaging.enhance, "brightness", 1.15)),
 			(_("Darker"), run(imaging.enhance, "brightness", 0.87)),
 			(_("Sharper"), run(imaging.enhance, "sharpness", 1.6)),
@@ -247,7 +257,7 @@ class ScreenshotEditor(Screen, HelpableScreen):
 
 	def chooseArrow(self):
 		from .imaging import arrow
-		self.choose(_("Where should the arrow point to?"), [(text, lambda corner=corner: self.change(arrow, self.area, corner)) for text, corner in (
+		self.choose(_("Where should the arrow point to?"), [(text, lambda corner=corner: self.apply(arrow, self.area, corner)) for text, corner in (
 			(_("Top left corner of the frame"), "tl"),
 			(_("Top right corner of the frame"), "tr"),
 			(_("Bottom left corner of the frame"), "bl"),
@@ -257,19 +267,41 @@ class ScreenshotEditor(Screen, HelpableScreen):
 	def chooseSize(self):
 		from .imaging import shrink
 		width, height = self.picture.size
-		self.choose(_("Reduce the size"), [(f"{percent} %  ({width * percent // 100}x{height * percent // 100})", lambda percent=percent: self.change(shrink, percent)) for percent in (75, 66, 50, 33, 25)])
+		self.choose(_("Reduce the size"), [(f"{percent} %  ({width * percent // 100}x{height * percent // 100})", lambda percent=percent: self.apply(shrink, percent)) for percent in (75, 66, 50, 33, 25)])
+
+	def measureQualities(self):
+		"""Find out how large the file would be with every quality, then show the list."""
+		if self.busy:
+			return
+		from .imaging import jpegSizes
+		image = self.picture
+		self.busy = True
+		self["info"].setText(_("Please wait..."))
+
+		def done(sizes, error):
+			if self.closed:
+				return
+			self.busy = False
+			self.showInfo()
+			if error:
+				self.session.open(MessageBox, _("The function failed:\n%s") % error, MessageBox.TYPE_ERROR, timeout=10)
+				return
+			self.choose(_("Change the quality of the jpg picture"), [(f"{quality} %  ({max(1, size // 1024)} KB)", lambda quality=quality: self.change(lambda image: image, quality)) for quality, size in zip(QUALITIES, sizes)])
+
+		runInThread(lambda: jpegSizes(image, QUALITIES), done)
 
 	def enterText(self):
 		from .imaging import text as drawText
-		self.session.openWithCallback(lambda content: content and self.change(drawText, self.area, content), VirtualKeyBoard, title=_("Text at the top left corner of the frame"), text="")
+		self.session.openWithCallback(lambda content: content and self.apply(drawText, self.area, content), VirtualKeyBoard, title=_("Text at the top left corner of the frame"), text="")
 
 	def save(self, extension=None):
 		if self.busy or not self.picture:
 			return
 		from .imaging import saveImage
 		name, oldExtension = splitext(basename(self.path))
-		target = uniquePath(dirname(self.path), f"{name}_edit", extension or oldExtension.lower())
-		image = self.picture
+		extension = extension or (".jpg" if self.quality else oldExtension.lower())  # The quality is only useful for jpg.
+		target = uniquePath(dirname(self.path), f"{name}_edit", extension)
+		image, quality = self.picture, self.quality or int(settings.jpegquality.value)
 		self.busy = True
 		self["info"].setText(_("Please wait..."))
 
@@ -283,7 +315,7 @@ class ScreenshotEditor(Screen, HelpableScreen):
 			else:
 				self.close(target)
 
-		runInThread(lambda: saveImage(image, target, int(settings.jpegquality.value)), done)
+		runInThread(lambda: saveImage(image, target, quality), done)
 
 	def cancel(self):
 		if self.history:

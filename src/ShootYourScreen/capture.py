@@ -1,7 +1,8 @@
 from datetime import datetime
-from os.path import basename, exists
+from os.path import basename, dirname, exists
 from shlex import quote
 from shutil import copyfile
+from time import monotonic
 from enigma import eActionMap, eConsoleAppContainer, eTimer, getDesktop
 
 from Screens.MessageBox import MessageBox
@@ -13,7 +14,7 @@ from .feedback import ScreenshotFeedback, screenLocked
 from .gallery import ScreenshotViewer
 from .pip import pipArea, pipCommand
 from .settings import LONG_ONLY_BUTTONS, settings, writableFolder
-from .tools import cleanName, isComplete, removeFile, runInThread, sizeText, uniquePath
+from .tools import cleanName, isComplete, pillowText, removeFile, removeOldest, runInThread, sizeText, uniquePath
 from .video import screenRecorder
 
 GRAB = "/usr/bin/grab"
@@ -33,6 +34,9 @@ MAX_WIDTH = 1920  # Only some UHD receivers can grab more.
 TIMEOUT = 60  # Seconds, grab can hang when the video decoder has a problem.
 PIP_TIMEOUT = 12  # Seconds, the screenshot is saved without the small picture then.
 HIDE_DELAY = 200  # ms, the picture of the last screenshot must be gone.
+WAIT_BUTTONS = (114, 115, 138, 388)  # Volume, help and text: no screen needs them to get to the place for the screenshot.
+WAIT_TIMEOUT = 180  # Seconds
+WAIT_MESSAGE = 6  # Seconds
 PARTS = {  # Lossless files for a screenshot with picture in picture.
 	MODE_ALL: "/tmp/shootyourscreen_all.bmp",
 	MODE_OSD: "/tmp/shootyourscreen_osd.png",  # Only png keeps the transparency for Pillow.
@@ -68,6 +72,9 @@ class ScreenshotCapture:
 		self.session = None
 		self.busy = False
 		self.pressedLong = None
+		self.waitingSince = None
+		self.swallowed = None
+		self.learner = None  # Gets all keys while the user selects an own button.
 		self.job = None
 		self.container = None
 		self.feedback = None
@@ -77,6 +84,8 @@ class ScreenshotCapture:
 		self.lcdTimer.callback.append(self.lcdDumped)
 		self.pipTimer = eTimer()
 		self.pipTimer.callback.append(self.pipTimedOut)
+		self.waitTimer = eTimer()
+		self.waitTimer.callback.append(self.stopWaiting)
 		self.watchdog = eTimer()
 		self.watchdog.callback.append(self.timedOut)
 
@@ -99,7 +108,37 @@ class ScreenshotCapture:
 				return mode
 		return None
 
+	def waitForButton(self):
+		"""Take the screenshot with the next press of one of the WAIT_BUTTONS, all other keys keep working."""
+		self.waitingSince = monotonic()
+		self.waitTimer.start(WAIT_TIMEOUT * 1000, True)
+		self.showMessage(_("Open what you want to capture, then press TEXT, HELP or a volume button."), timeout=WAIT_MESSAGE)
+
+	def stopWaiting(self):
+		self.waitTimer.stop()
+		self.waitingSince = None
+
+	def waitedKey(self, key, flag):
+		if flag == FLAG_MAKE:
+			self.swallowed = None
+			if self.waitingSince is not None and key in WAIT_BUTTONS:
+				self.swallowed = key
+				remaining = self.waitingSince + WAIT_MESSAGE + 0.5 - monotonic()  # The message must not be in the picture.
+				self.capture(minDelay=max(0, round(remaining * 1000)))
+				return True
+			return False
+		if self.swallowed != key:
+			return False
+		if flag == FLAG_BREAK:
+			self.swallowed = None
+		return True
+
 	def keyPressed(self, key, flag):  # Return 1 to keep the key away from enigma2.
+		if self.learner:
+			self.learner(key, flag)
+			return 1
+		if self.waitedKey(key, flag):
+			return 1
 		if not settings.enable.value:
 			return 0
 		mode = self.buttonMode(key)
@@ -125,6 +164,7 @@ class ScreenshotCapture:
 		return 1 if wasLong and flag in (FLAG_BREAK, FLAG_REPEAT) else 0
 
 	def capture(self, mode=None, minDelay=0):
+		self.stopWaiting()
 		if screenRecorder.active or mode == MODE_RECORD:  # Every button for screenshots ends the recording.
 			screenRecorder.toggle(delay=minDelay)
 			return True
@@ -309,7 +349,7 @@ class ScreenshotCapture:
 			else:
 				if exists(path):
 					removeFile(path)
-				self.failed()
+				self.failed(pillowText() if isinstance(error, ImportError) else None)
 
 		runInThread(work, done)
 
@@ -374,6 +414,9 @@ class ScreenshotCapture:
 		job = self.finish()
 		path = job["path"]
 		print(f"[ShootYourScreen] Saved '{path}'.")
+		limit, prefix = int(settings.maxfiles.value), cleanName(settings.prefix.value, 40)
+		if limit:
+			runInThread(lambda: removeOldest(dirname(path), prefix, limit, path), lambda result, error: None)
 		text = self.savedText(path)
 		if job["replaced"]:
 			warning = _("The selected drive is missing, full or write protected.")
@@ -391,8 +434,8 @@ class ScreenshotCapture:
 		else:
 			AddNotification(ScreenshotViewer, path)
 
-	def showMessage(self, text, error=False):
-		timeout = settings.timeout.value
+	def showMessage(self, text, error=False, timeout=None):
+		timeout = str(timeout or settings.timeout.value)
 		if timeout == "off":
 			if not error:
 				return
